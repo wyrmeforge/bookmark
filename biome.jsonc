@@ -1,6 +1,11 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["ultracite/core", "ultracite/next"],
+  "formatter": {
+    "lineEnding": "auto"
+  },
+  "json": { "formatter": { "lineEnding": "auto" } },
+  "css": { "formatter": { "lineEnding": "auto" } },
   "files": {
     "includes": ["src/**/*", "!src/shared/ui"]
   },

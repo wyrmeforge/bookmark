@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# YOOKOSO
 
-## Getting Started
+A personal anime tracker: keep a list of titles with a status (watching, scheduled, postponed, abandoned, completed), favourites, a rating, watched episodes and notes. Titles are looked up in [AniList](https://anilist.co).
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- [Next.js](https://nextjs.org) (App Router)
+- [Convex](https://convex.dev): database and server functions, in `convex/`
+- [Clerk](https://clerk.com): authentication
+- shadcn/ui on Radix, Tailwind CSS
+- [Biome](https://biomejs.dev) through [Ultracite](https://www.ultracite.ai) for lint and format
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The code in `src/` follows Feature-Sliced Design: `app`, `widgets`, `features`, `entities`, `shared`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Getting started
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+1. Install dependencies: `npm ci`.
+2. Copy `.env.example` to `.env.local` and fill it in.
+3. In the Convex dashboard, set `NEXT_PUBLIC_CLERK_FRONTEND_API_URL` to your Clerk Frontend API URL, and create a JWT template named `convex` in Clerk.
+4. Start Convex in one terminal: `npm run convex`.
+5. Start Next.js in another: `npm run dev`, then open http://localhost:3000.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Next.js dev server |
+| `npm run build` | Production build |
+| `npm run convex` | Convex dev deployment, watches `convex/` |
+| `npm run convex:deploy` | Deploy Convex functions to production |
+| `npm run lint:check` | Lint and format check |
+| `npm run lint:fix` | Fix lint and format issues |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Shortcuts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `Ctrl+K`: search your list
+- `Ctrl+D`: add a title
