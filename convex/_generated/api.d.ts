@@ -10,7 +10,6 @@
 
 import type * as helpers from "../helpers.js";
 import type * as lists from "../lists.js";
-import type * as migrations from "../migrations.js";
 import type * as shared_enums from "../shared/enums.js";
 import type * as users from "../users.js";
 import type * as validators_list_item from "../validators/list_item.js";
@@ -24,7 +23,6 @@ import type {
 declare const fullApi: ApiFromModules<{
   helpers: typeof helpers;
   lists: typeof lists;
-  migrations: typeof migrations;
   "shared/enums": typeof shared_enums;
   users: typeof users;
   "validators/list_item": typeof validators_list_item;

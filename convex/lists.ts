@@ -155,9 +155,7 @@ export const getListModulesCount = query({
       if (item.isFavorite) {
         counts.favorite += 1;
       }
-      if (item.status !== "all" && item.status !== "favorite") {
-        counts[item.status] += 1;
-      }
+      counts[item.status] += 1;
     }
 
     counts.all = allLists.length;

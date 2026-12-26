@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { LEGACY_STATUSES, LIST_FILTERS, LIST_STATUSES } from "../shared/enums";
+import { LIST_FILTERS, LIST_STATUSES } from "../shared/enums";
 
 export const statusValidator = v.union(
   ...LIST_STATUSES.map((status) => v.literal(status))
@@ -36,14 +36,8 @@ export const updateListItemArgs = v.object({
   comment: v.optional(v.string()),
 });
 
-/** The stored document. Legacy fields stay until migrations:normalizeLists has run. */
+/** The stored document. */
 export const listItemFields = {
   ...createListItemArgs,
   user: v.id("users"),
-  status: v.union(
-    statusValidator,
-    ...LEGACY_STATUSES.map((status) => v.literal(status))
-  ),
-  /** @deprecated replaced by totalEpisodes and watchedEpisodes */
-  episodesCount: v.optional(v.number()),
 };

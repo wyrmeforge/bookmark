@@ -22,8 +22,7 @@ const MediaCard = ({ mediaData, itemIdx }: MediaCardProps) => {
     _creationTime,
     isFavorite,
     rate,
-    episodesCount,
-    totalEpisodes = episodesCount,
+    totalEpisodes,
     watchedEpisodes,
     status,
   } = mediaData;

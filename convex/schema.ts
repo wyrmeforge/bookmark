@@ -18,7 +18,5 @@ export default defineSchema({
     nickname: v.optional(v.string()),
     avatar: v.optional(v.string()),
     tokenIdentifier: v.string(),
-    /** @deprecated friends were removed; migrations:normalizeLists clears it */
-    friends: v.optional(v.array(v.id("users"))),
   }).index("by_token", ["tokenIdentifier"]),
 });
