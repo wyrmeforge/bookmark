@@ -1,12 +1,17 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { Routes } from "@/shared/enums/routes";
 
 const isProtectedRoute = createRouteMatcher(["/home(.*)"]);
 
-export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
-    await auth.protect();
-  }
-});
+export default clerkMiddleware(
+  async (auth, req) => {
+    if (isProtectedRoute(req)) {
+      await auth.protect();
+    }
+  },
+  // without these, auth.protect() sends visitors to Clerk's hosted Account Portal
+  { signInUrl: Routes.SignIn, signUpUrl: Routes.SignUp }
+);
 
 export const config = {
   matcher: [
