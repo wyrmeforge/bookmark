@@ -8,7 +8,7 @@ interface MediaMetaProps {
 }
 
 export const MediaMeta = ({ title, rate, createdDate }: MediaMetaProps) => (
-  <div className="absolute right-0 bottom-0 left-0 z-20 flex h-auto flex-col justify-center gap-1 bg-gradient-to-t from-black/80 via-black/40 to-transparent py-2 backdrop-blur-sm backdrop-brightness-[90%] md:min-h-[70px]">
+  <div className="absolute right-0 bottom-0 left-0 z-20 flex h-auto flex-col justify-center gap-1 bg-linear-to-t from-black/80 via-black/40 to-transparent py-2 backdrop-blur-xs backdrop-brightness-90 md:min-h-[70px]">
     <div className="flex flex-col gap-2 px-2 md:px-5">
       <CardTitle className="line-clamp-2 truncate text-sm whitespace-pre-wrap text-white">
         {title}

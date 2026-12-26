@@ -15,7 +15,7 @@ const Loader = ({ variant = "fixed" }) => {
         className={clsx(
           "top-1/2 left-1/2 inline-block h-40 w-40 -translate-x-1/2 -translate-y-1/2",
           {
-            "!fixed": isFixedVariant,
+            "fixed!": isFixedVariant,
             absolute: !isFixedVariant,
           }
         )}

@@ -33,13 +33,13 @@ const MediaCard = ({ mediaData, itemIdx }: MediaCardProps) => {
   return (
     <Card
       className={cn(
-        "group relative z-10 h-full min-h-[300px] w-full rounded-none border shadow transition-all md:min-h-[600px] dark:border-neutral-800",
+        "group relative z-10 h-full min-h-[300px] w-full rounded-none border shadow-sm transition-all md:min-h-[600px] dark:border-neutral-800",
         {
           "dark:border-white": isHovered,
         }
       )}
     >
-      <CardHeader className="absolute -top-[2px] z-10 w-full p-0">
+      <CardHeader className="absolute top-[-2px] z-10 w-full p-0">
         <div className="flex w-full flex-row justify-between pl-2">
           <CardBadges
             isFavorite={isFavorite}

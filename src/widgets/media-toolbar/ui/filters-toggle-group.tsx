@@ -48,7 +48,7 @@ const FiltersToggleGroup = () => {
             className={cn(
               "text-muted-foreground relative inline-flex w-full items-center justify-center rounded-none px-4 py-2 whitespace-nowrap data-[state=on]:bg-transparent",
               {
-                "z-10 before:absolute before:-bottom-[1px] before:left-0 before:w-full before:border-b before:border-b-white":
+                "z-10 before:absolute before:-bottom-px before:left-0 before:w-full before:border-b before:border-b-white":
                   currentFilter === key,
               }
             )}

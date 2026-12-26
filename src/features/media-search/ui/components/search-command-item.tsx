@@ -19,7 +19,7 @@ const SearchCommandItem = ({ item, handleClick }: SearchCommandItemProps) => {
       tabIndex={0}
     >
       {image && (
-        <div className="relative h-24 w-16 flex-shrink-0 overflow-hidden rounded-md border">
+        <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-md border">
           <Image
             alt={name}
             className="object-cover"

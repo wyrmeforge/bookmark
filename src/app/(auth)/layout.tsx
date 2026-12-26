@@ -9,7 +9,7 @@ const AuthFormTemplate = ({ children }: PropsWithChildren) => (
       <WebhookIcon size={36} /> YOOKOSO
     </div>
     <div className="flex w-full items-center justify-center">
-      <Card className="w-full max-w-xl border-none backdrop-blur-sm">
+      <Card className="w-full max-w-xl border-none backdrop-blur-xs">
         <CardContent className="flex h-full min-h-[450px] w-full items-center justify-center p-0">
           {children}
         </CardContent>

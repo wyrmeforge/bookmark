@@ -57,7 +57,7 @@ const FormCheckbox = <T extends FieldValues = FieldValues>({
             <FormControl>
               <Switch
                 checked={field.value}
-                className="!m-0"
+                className="m-0!"
                 id={name}
                 onCheckedChange={field.onChange}
                 {...rest}

@@ -25,7 +25,7 @@ export const MediaModifyFormHeader = ({
       <Skeleton className="absolute inset-0 h-full w-full" />
     )}
 
-    <div className="from-background/100 via-background/40 to-background/20 absolute inset-0 bg-gradient-to-t" />
+    <div className="from-background via-background/40 to-background/20 absolute inset-0 bg-linear-to-t" />
 
     <div className="absolute bottom-4 left-4">
       <DialogTitle className="text-lg font-semibold">

@@ -24,8 +24,8 @@ const EmptyListPlaceholder = ({ currentFilter }: EmptyListPlaceholderProps) => {
         src={placeholder}
         style={{ maxHeight: "calc(100dvh - 94px)" }}
       />
-      <div className="relative z-10 flex flex-col items-center gap-4 rounded-2xl border border-white/20 bg-black/40 px-8 py-6 text-center shadow-lg backdrop-blur-sm">
-        <h2 className="bg-gradient-to-r from-white to-orange-400 bg-clip-text text-4xl font-extrabold text-transparent drop-shadow-md">
+      <div className="relative z-10 flex flex-col items-center gap-4 rounded-2xl border border-white/20 bg-black/40 px-8 py-6 text-center shadow-lg backdrop-blur-xs">
+        <h2 className="bg-linear-to-r from-white to-orange-400 bg-clip-text text-4xl font-extrabold text-transparent drop-shadow-md">
           Тут поки що порожньо...
         </h2>
         <Button
