@@ -52,7 +52,7 @@ export const useLogin = (): UseLoginReturn => {
 
     return signIn.authenticateWithRedirect({
       strategy: "oauth_google",
-      redirectUrl: "/sign-in/sso-callback",
+      redirectUrl: Routes.SsoCallback,
       redirectUrlComplete: Routes.Home,
     });
   };

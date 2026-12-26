@@ -1,7 +1,6 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useAppState } from "@/shared/lib/app-state-provider";
 import { Button } from "@/shared/ui/button";
 import {
   Command,
@@ -26,7 +25,6 @@ import { SearchCommandItem } from "./components/search-command-item";
 import { SearchEmptyStates } from "./components/search-empty-states";
 
 export const MediaSearch = () => {
-  const { toggleCreateSheet } = useAppState();
   const {
     searchValue,
     setSearchValue,
@@ -37,8 +35,8 @@ export const MediaSearch = () => {
     isResultsEmpty,
     recent,
     results,
-    onRecentSelect,
-    handleSelect,
+    openItem,
+    openCreateFromSearch,
     isSearchOpen,
     setIsSearchOpen,
   } = useMediaSearch();
@@ -71,7 +69,7 @@ export const MediaSearch = () => {
           />
           <CommandList className="max-h-[500px] overflow-y-auto">
             {showRecentItems && (
-              <RecentItems onRecentSelect={onRecentSelect} recent={recent} />
+              <RecentItems onSelect={openItem} recent={recent} />
             )}
             <SearchEmptyStates
               isInitEmpty={isInitEmpty}
@@ -83,7 +81,7 @@ export const MediaSearch = () => {
               <CommandGroup heading="Результат">
                 {results.map((item) => (
                   <SearchCommandItem
-                    handleClick={() => handleSelect(item)}
+                    handleClick={() => openItem(item)}
                     item={item}
                     key={item._id}
                   />
@@ -95,7 +93,7 @@ export const MediaSearch = () => {
               <CommandGroup heading="Швидкі дії">
                 <CommandItem
                   className="flex w-full justify-between rounded-md px-2 py-1 hover:cursor-pointer hover:bg-gray-100"
-                  onSelect={toggleCreateSheet}
+                  onSelect={openCreateFromSearch}
                 >
                   <div>Додати аніме</div>
                   <CommandShortcut>Ctrl+D</CommandShortcut>

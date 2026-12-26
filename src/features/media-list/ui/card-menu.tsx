@@ -1,5 +1,6 @@
-import { Heart, HeartCrack, MenuIcon } from "lucide-react";
+import { Heart, HeartCrack, MenuIcon, PenIcon } from "lucide-react";
 import type { IListItem } from "@/entities/media/model/convex/constants";
+import { useAppState } from "@/shared/lib/app-state-provider";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import {
@@ -11,7 +12,6 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { DeleteMedia } from "@/widgets/media/delete/delete-media";
-import { EditMedia } from "@/widgets/media/edit";
 import { useMediaActions } from "../model/use-media-actions";
 import { StatusSubMenu } from "./components/status-sub-menu";
 
@@ -25,6 +25,7 @@ const CardMenu = ({ mediaItem, isHovered, handleOpen }: ICardMenuProps) => {
   const { name, _id: id, isFavorite, status } = mediaItem;
 
   const { toggleFavorite } = useMediaActions({ mediaItemId: id, isFavorite });
+  const { openEdit } = useAppState();
 
   const handleToggleFavorite = (e: Event) => {
     e.preventDefault();
@@ -60,7 +61,13 @@ const CardMenu = ({ mediaItem, isHovered, handleOpen }: ICardMenuProps) => {
       >
         <DropdownMenuLabel className="truncate">{name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <EditMedia mediaItem={mediaItem} />
+        <DropdownMenuItem
+          className="cursor-pointer"
+          onSelect={() => openEdit(id)}
+        >
+          <PenIcon className="mr-2 h-4 w-4" />
+          Редагувати
+        </DropdownMenuItem>
         <DropdownMenuItem
           className="cursor-pointer"
           onSelect={handleToggleFavorite}

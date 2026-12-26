@@ -3,86 +3,96 @@
 import { api } from "@convex/api";
 import { useQuery } from "convex/react";
 import { useCallback, useState } from "react";
-import type { IListItem } from "@/entities/media/model/convex/constants";
 import { StorageKeys } from "@/shared/enums/storage";
+import { useAppState } from "@/shared/lib/app-state-provider";
 import { useDebounce } from "@/shared/lib/hooks/user-debounce";
-import type { UseMediaSearchReturn } from "./types";
+import type { RecentItem, UseMediaSearchReturn } from "./types";
 import { useOpenShortcut } from "./use-open-shortcut";
 
+const RECENT_LIMIT = 5;
+
+const readRecent = (): RecentItem[] => {
+  if (typeof window === "undefined") {
+    return [];
+  }
+  try {
+    const stored = localStorage.getItem(StorageKeys.RecentSearchItem);
+    const parsed: unknown = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed)
+      ? parsed.map(({ _id, name, image }) => ({ _id, name, image }))
+      : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeRecent = (items: RecentItem[]) => {
+  try {
+    localStorage.setItem(StorageKeys.RecentSearchItem, JSON.stringify(items));
+  } catch {
+    // storage can be unavailable (private mode); recents just won't persist
+  }
+};
+
 export const useMediaSearch = (): UseMediaSearchReturn => {
+  const { openEdit, openCreate } = useAppState();
   const [searchValue, setSearchValue] = useState("");
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [recent, setRecent] = useState<RecentItem[]>(readRecent);
   const debouncedValue = useDebounce(searchValue, 300);
 
-  // undefined = loading (or skipped while the input is empty)
+  // undefined while loading, and while skipped for an empty input
   const results = useQuery(
     api.lists.searchMedia,
     debouncedValue ? { value: debouncedValue } : "skip"
   );
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  // Recent search items, persisted in localStorage
-  const [recent, setRecentState] = useState<IListItem[]>(() => {
-    if (typeof window === "undefined") {
-      return []; // SSR check
-    }
-    try {
-      const stored = localStorage.getItem(StorageKeys.RecentSearchItem);
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const handleSelect = useCallback((item: IListItem) => {
-    // Update recent items, persist in localStorage
-    setRecentState((prev) => {
-      const updated = [item, ...prev.filter((r) => r._id !== item._id)].slice(
-        0,
-        5
-      );
-      try {
-        localStorage.setItem(
-          StorageKeys.RecentSearchItem,
-          JSON.stringify(updated)
-        );
-      } catch {
-        // Silently ignore localStorage errors (e.g., private browsing)
-      }
-      return updated;
-    });
-
+  const closeSearch = useCallback(() => {
     setIsSearchOpen(false);
     setSearchValue("");
   }, []);
 
-  const onRecentSelect = useCallback(() => {
-    setIsSearchOpen(false);
-    setSearchValue("");
-  }, []);
+  const openItem = useCallback(
+    ({ _id, name, image }: RecentItem) => {
+      setRecent((prev) => {
+        const updated = [
+          { _id, name, image },
+          ...prev.filter((item) => item._id !== _id),
+        ].slice(0, RECENT_LIMIT);
+        writeRecent(updated);
+        return updated;
+      });
+      closeSearch();
+      openEdit(_id);
+    },
+    [closeSearch, openEdit]
+  );
 
-  // Keyboard shortcut: open/close search dialog
-  useOpenShortcut(() => setIsSearchOpen((prev) => !prev));
+  const openCreateFromSearch = useCallback(() => {
+    closeSearch();
+    openCreate();
+  }, [closeSearch, openCreate]);
 
-  // Derived flags for UI state
-  const hasSearchInput = !!debouncedValue;
-  const hasResults = Array.isArray(results) && results.length > 0;
-  const noResultsYet = results === undefined;
-  const hasRecentItems = recent.length > 0;
+  const toggleSearch = useCallback(() => setIsSearchOpen((open) => !open), []);
+  useOpenShortcut(toggleSearch);
+
+  const hasSearchInput = Boolean(debouncedValue);
+  const isLoading = hasSearchInput && results === undefined;
+  const hasResults = results !== undefined && results.length > 0;
 
   return {
     searchValue,
     setSearchValue,
-    debouncedValue,
-    results: results || [],
+    results: results ?? [],
     recent,
-    onRecentSelect,
-    handleSelect,
+    openItem,
+    openCreateFromSearch,
     isSearchOpen,
-    setIsSearchOpen,
-    isLoading: hasSearchInput && noResultsYet,
-    isResultsEmpty: hasSearchInput && !noResultsYet && !hasResults,
-    isInitEmpty: !(hasSearchInput || hasResults || hasRecentItems),
-    showRecentItems: !hasSearchInput && hasRecentItems,
+    setIsSearchOpen: (open) => (open ? setIsSearchOpen(true) : closeSearch()),
+    isLoading,
+    isResultsEmpty: hasSearchInput && results !== undefined && !hasResults,
+    isInitEmpty: !(hasSearchInput || recent.length > 0),
+    showRecentItems: !hasSearchInput && recent.length > 0,
     showResults: hasResults,
   };
 };

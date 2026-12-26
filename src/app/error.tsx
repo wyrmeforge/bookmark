@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Button } from "@/shared/ui/button";
 
 export default function ErrorPage({
   error,
@@ -14,11 +15,11 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="flex h-full w-full items-center justify-center gap-4">
-      <h2>Щсь пішло не так!</h2>
-      <button onClick={() => reset()} type="button">
+    <div className="flex h-dvh w-full flex-col items-center justify-center gap-4">
+      <h2 className="text-xl font-semibold">Щось пішло не так!</h2>
+      <Button onClick={reset} variant="outline">
         Спробуйте ще раз
-      </button>
+      </Button>
     </div>
   );
 }

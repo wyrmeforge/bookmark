@@ -1,24 +1,24 @@
 import Image from "next/image";
-import type { IListItem } from "@/entities/media/model/convex/constants";
 import {
   CommandGroup,
   CommandItem,
   CommandSeparator,
 } from "@/shared/ui/command";
+import type { RecentItem } from "../../model/types";
 
 interface RecentItemsProps {
-  onRecentSelect: (mediaId: string) => void;
-  recent: IListItem[];
+  onSelect: (item: RecentItem) => void;
+  recent: RecentItem[];
 }
 
-const RecentItems = ({ recent, onRecentSelect }: RecentItemsProps) => (
+const RecentItems = ({ recent, onSelect }: RecentItemsProps) => (
   <>
     <CommandGroup heading="Останні">
       {recent.map((item) => (
         <CommandItem
           className="hover:bg-muted/50 flex items-center gap-2 rounded-md p-2 hover:cursor-pointer"
           key={item._id}
-          onSelect={() => onRecentSelect(item.mediaApiId)}
+          onSelect={() => onSelect(item)}
           tabIndex={0}
         >
           {item.image && (

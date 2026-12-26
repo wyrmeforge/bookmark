@@ -53,6 +53,8 @@ const RegistrationStep = ({ setFlowStep }: ISignUpStepProps) => {
               Надіслати код підтвердження
             </Button>
           </div>
+          {/* Clerk mounts its bot-protection challenge here in custom flows */}
+          <div id="clerk-captcha" />
           <FormFooter onGoogleBtnClick={registerWithGoogle} />
         </div>
       </div>

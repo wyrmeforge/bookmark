@@ -1,10 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HeartIcon } from "lucide-react";
-import { useMemo } from "react";
-import type { SubmitHandler } from "react-hook-form";
 import { useForm } from "react-hook-form";
-import { MEDIA_STATUS_FILTERS } from "@/shared/config/media-filters";
-import { useAppState } from "@/shared/lib/app-state-provider";
+import { MEDIA_STATUS_OPTIONS } from "@/shared/config/media-filters";
 import { DialogContent } from "@/shared/ui/dialog";
 import { Form } from "@/shared/ui/form";
 import { FormCheckbox } from "@/shared/ui/form-checkbox";
@@ -14,25 +11,31 @@ import { FormTextarea } from "@/shared/ui/form-textarea";
 import type { TMediaModifyFormValues } from "../model/helpers";
 import { formDefaultValues, ModifyFormSchema } from "../model/helpers";
 import { useAutoFillCounts } from "../model/hooks/use-autofill-counts";
-import { useMediaModifyFormLifecycle } from "../model/hooks/use-media-modify-form";
 import { FormFooter } from "./components/form-footer";
 import { MediaModifyFormHeader } from "./components/form-header";
 import { FormSearch } from "./components/form-search";
 import { FormStatsSection } from "./components/form-stats-section";
 
+const STATUS_SELECT_ITEMS = MEDIA_STATUS_OPTIONS.map(({ key, label }) => ({
+  value: key,
+  label,
+}));
+
 interface IMediaModifyFormProps {
   initialValues?: Partial<TMediaModifyFormValues>;
-  onSubmit: SubmitHandler<TMediaModifyFormValues>;
+  onSubmit: (values: TMediaModifyFormValues) => Promise<void>;
   variant: "create" | "edit";
 }
 
+/**
+ * The create/edit form inside a dialog. It keeps no state across openings:
+ * the dialog remounts it (see mediaDialog.session in app state).
+ */
 export const MediaModifyForm = ({
   onSubmit,
   variant,
   initialValues,
 }: IMediaModifyFormProps) => {
-  const { isCreateSheetOpen } = useAppState();
-
   const form = useForm<TMediaModifyFormValues>({
     resolver: zodResolver(ModifyFormSchema),
     defaultValues: { ...formDefaultValues, ...initialValues },
@@ -40,52 +43,23 @@ export const MediaModifyForm = ({
   });
 
   const {
-    formState: { isSubmitSuccessful },
+    formState: { isSubmitting },
     watch,
+    getValues,
     handleSubmit,
-    reset,
     setValue,
   } = form;
 
-  const [currentStatus, isFavorite, selectedAnime] = watch([
-    "status",
-    "isFavorite",
-    "unity_info",
-  ]);
+  const [isFavorite, selectedAnime] = watch(["isFavorite", "unity_info"]);
+  const isCreateForm = variant === "create";
 
-  const mediaStatusFilter = useMemo(
-    () =>
-      MEDIA_STATUS_FILTERS.filter(
-        ({ key }) => key !== "all" && key !== "favorite"
-      ).map(({ key, label, icon, color }) => ({
-        value: key,
-        icon,
-        label,
-        color,
-      })),
-    []
-  );
-
-  const isCreateForm = useMemo(() => variant === "create", [variant]);
-
-  const isCompleted = useMemo(
-    () => currentStatus === "completed",
-    [currentStatus]
-  );
-
-  useAutoFillCounts({ setValue, isCompleted, selectedAnime });
-
-  useMediaModifyFormLifecycle({
-    isSubmitSuccessful,
-    isDialogOpen: isCreateSheetOpen,
-    reset,
-  });
+  useAutoFillCounts({ watch, getValues, setValue });
 
   return (
     <DialogContent className="top-1/2 left-1/2 max-h-[90vh] w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-hidden p-0">
       <MediaModifyFormHeader
-        bannerAlt={selectedAnime?.name}
-        bannerImage={selectedAnime?.bannerImage}
+        bannerAlt={selectedAnime.name}
+        bannerImage={selectedAnime.bannerImage}
         isCreate={isCreateForm}
       />
       <Form {...form}>
@@ -96,7 +70,7 @@ export const MediaModifyForm = ({
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4">
             {isCreateForm && <FormSearch />}
             <FormSelect
-              items={mediaStatusFilter}
+              items={STATUS_SELECT_ITEMS}
               label="Статус"
               name="status"
             />
@@ -126,7 +100,7 @@ export const MediaModifyForm = ({
               <FormTextarea name="comment" placeholder="Нотатка" />
             </div>
           </div>
-          <FormFooter isCreateForm={isCreateForm} />
+          <FormFooter isCreateForm={isCreateForm} isSubmitting={isSubmitting} />
         </form>
       </Form>
     </DialogContent>

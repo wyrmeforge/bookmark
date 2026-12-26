@@ -1,4 +1,5 @@
 import { useSignIn } from "@clerk/nextjs";
+import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Routes } from "@/shared/enums/routes";
@@ -9,11 +10,17 @@ import type {
 } from "../model/types/forgot-password";
 import { RESET_STRATEGY } from "../model/types/forgot-password";
 
+const showError = (title: string, err: unknown) => {
+  const description = isClerkAPIResponseError(err)
+    ? (err.errors[0]?.longMessage ?? err.errors[0]?.message)
+    : undefined;
+  toast.error(title, { description: description ?? "Спробуйте ще раз." });
+};
+
 export const useResetPass = ({
   setIsResetInitiated,
 }: UseResetPassProps): UseResetPassReturn => {
   const router = useRouter();
-
   const { isLoaded, signIn, setActive } = useSignIn();
 
   const createAndSendResetMail = async ({
@@ -24,23 +31,14 @@ export const useResetPass = ({
     }
 
     try {
-      await signIn.create({
-        strategy: RESET_STRATEGY,
-        identifier: email,
-      });
+      await signIn.create({ strategy: RESET_STRATEGY, identifier: email });
 
       toast.success("Відправлено успішно!", {
         description: `На пошту ${email} було відправлено код для скидання паролю`,
       });
-
       setIsResetInitiated(true);
-    } catch (err: unknown) {
-      const message =
-        (err instanceof Error && "errors" in err
-          ? (err as { errors?: Array<{ longMessage?: string }> }).errors?.[0]
-              ?.longMessage
-          : undefined) || "Failed to send reset email.";
-      console.error("Reset mail error:", message);
+    } catch (err) {
+      showError("Не вдалось надіслати код", err);
     }
   };
 
@@ -59,25 +57,22 @@ export const useResetPass = ({
         password,
       });
 
-      if (result.status === "complete") {
-        setActive({ session: result.createdSessionId });
-        toast.success("Пароль змінено успішно!");
-        router.push(Routes.SignIn);
-      } else {
-        console.log("Unexpected result:", result);
+      if (result.status !== "complete") {
+        // e.g. "needs_second_factor" when 2FA is on; not supported here
+        toast.error("Не вдалось змінити пароль", {
+          description: "Потрібен додатковий крок підтвердження.",
+        });
+        return;
       }
-    } catch (err: unknown) {
-      const message =
-        (err instanceof Error && "errors" in err
-          ? (err as { errors?: Array<{ longMessage?: string }> }).errors?.[0]
-              ?.longMessage
-          : undefined) || "Password reset failed.";
-      console.error("Reset error:", message);
+
+      // the reset signs the user in, so go straight to the app
+      await setActive({ session: result.createdSessionId });
+      toast.success("Пароль змінено успішно!");
+      router.push(Routes.Home);
+    } catch (err) {
+      showError("Не вдалось змінити пароль", err);
     }
   };
 
-  return {
-    createAndSendResetMail,
-    resetUserPassword,
-  };
+  return { createAndSendResetMail, resetUserPassword };
 };

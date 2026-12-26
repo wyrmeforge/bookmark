@@ -1,33 +1,42 @@
 "use client";
 
 import type { PropsWithChildren } from "react";
-import { createContext, useContext, useReducer } from "react";
-import type {
-  IListItem,
-  TMediaFilter,
-} from "@/entities/media/model/convex/constants";
+import { createContext, useContext, useMemo, useReducer } from "react";
 import type { IAppStateContextProps } from "./types";
-import { appStateReducer, initialState } from "./utils";
+import { appStateReducer, createInitialState, storeFilter } from "./utils";
 
 const AppStateContext = createContext<IAppStateContextProps | undefined>(
   undefined
 );
 
 const AppStateProvider = ({ children }: PropsWithChildren) => {
-  const [state, dispatch] = useReducer(appStateReducer, initialState);
+  const [state, dispatch] = useReducer(
+    appStateReducer,
+    undefined,
+    createInitialState
+  );
 
-  const contextValue: IAppStateContextProps = {
-    ...state,
-    updateFilter: (filter: TMediaFilter) =>
-      dispatch({ type: "UPDATE_FILTER", payload: filter }),
-    updateList: (list: IListItem[] | null) =>
-      dispatch({ type: "UPDATE_LIST", payload: list }),
-    toggleCreateSheet: () =>
-      dispatch({
-        type: "TOGGLE_CREATE_SHEET",
-        payload: !state.isCreateSheetOpen,
-      }),
-  };
+  const actions = useMemo(
+    () => ({
+      updateFilter: (filter: IAppStateContextProps["currentFilter"]) => {
+        storeFilter(filter);
+        dispatch({ type: "UPDATE_FILTER", payload: filter });
+      },
+      openCreate: (
+        initialStatus?: Parameters<IAppStateContextProps["openCreate"]>[0]
+      ) => dispatch({ type: "OPEN_CREATE", payload: initialStatus }),
+      openEdit: (itemId: Parameters<IAppStateContextProps["openEdit"]>[0]) =>
+        dispatch({ type: "OPEN_EDIT", payload: itemId }),
+      toggleCreate: () => dispatch({ type: "TOGGLE_CREATE" }),
+      closeMediaDialog: () => dispatch({ type: "CLOSE_MEDIA_DIALOG" }),
+    }),
+    []
+  );
+
+  const contextValue = useMemo(
+    () => ({ ...state, ...actions }),
+    [state, actions]
+  );
 
   return (
     <AppStateContext.Provider value={contextValue}>

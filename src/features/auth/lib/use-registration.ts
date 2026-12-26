@@ -65,7 +65,7 @@ export const useRegistration = ({
 
     return signUp.authenticateWithRedirect({
       strategy: "oauth_google",
-      redirectUrl: "/sign-up",
+      redirectUrl: Routes.SsoCallback,
       redirectUrlComplete: Routes.Home,
     });
   };

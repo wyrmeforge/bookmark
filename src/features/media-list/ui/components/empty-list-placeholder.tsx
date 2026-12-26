@@ -2,9 +2,9 @@ import { PlusCircleIcon } from "lucide-react";
 import Image from "next/image";
 import type { TMediaFilter } from "@/entities/media/model/convex/constants";
 import { isListStatus } from "@/entities/media/model/convex/constants";
-import { MEDIA_STATUS_FILTERS } from "@/shared/config/media-filters";
+import { getFilterLabel } from "@/shared/config/media-filters";
+import { useAppState } from "@/shared/lib/app-state-provider";
 import { Button } from "@/shared/ui/button";
-import { CreateMedia } from "@/widgets/media/create/create-media";
 import placeholder from "../../../../../public/empty-placcecholder.png";
 
 interface EmptyListPlaceholderProps {
@@ -12,9 +12,8 @@ interface EmptyListPlaceholderProps {
 }
 
 const EmptyListPlaceholder = ({ currentFilter }: EmptyListPlaceholderProps) => {
-  const label = MEDIA_STATUS_FILTERS.find(
-    (item) => item.key === currentFilter
-  )?.label;
+  const { openCreate } = useAppState();
+  const initialStatus = isListStatus(currentFilter) ? currentFilter : undefined;
 
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-6">
@@ -29,17 +28,14 @@ const EmptyListPlaceholder = ({ currentFilter }: EmptyListPlaceholderProps) => {
         <h2 className="bg-gradient-to-r from-white to-orange-400 bg-clip-text text-4xl font-extrabold text-transparent drop-shadow-md">
           Тут поки що порожньо...
         </h2>
-        <CreateMedia
-          customTrigger={
-            <Button aria-label="Додати нове аніме" variant="outline">
-              <PlusCircleIcon className="h-6 w-6 animate-pulse" />
-              Додати до списку «{label}»
-            </Button>
-          }
-          initialStatus={
-            isListStatus(currentFilter) ? currentFilter : undefined
-          }
-        />
+        <Button
+          aria-label="Додати нове аніме"
+          onClick={() => openCreate(initialStatus)}
+          variant="outline"
+        >
+          <PlusCircleIcon className="h-6 w-6 animate-pulse" />
+          Додати до списку «{getFilterLabel(currentFilter)}»
+        </Button>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export const MediaMeta = ({ title, rate, createdDate }: MediaMetaProps) => (
       </CardTitle>
       <CardDescription className="hidden items-center justify-between text-sm text-white md:flex">
         {createdDate}
-        {rate && (
+        {rate !== undefined && (
           <span className="text-md font-medium">
             {rate} <span className="font-bold">/ 10</span>
           </span>
