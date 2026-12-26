@@ -22,7 +22,7 @@ const Loader = ({ variant = "fixed" }) => {
         height={70}
         priority
         role="status"
-        src="https://i.gifer.com/2iFb.gif"
+        src="/cat_loader.gif"
         width={150}
       />
     </div>

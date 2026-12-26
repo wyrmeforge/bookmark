@@ -1,3 +1,8 @@
-import dayjs from "dayjs";
+const dateFormat = new Intl.DateTimeFormat("uk-UA", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
 
-export const formatDate = (date: number) => dayjs(date).format("DD.MM.YYYY");
+/** 26.12.2026 */
+export const formatDate = (date: number) => dateFormat.format(date);

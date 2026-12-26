@@ -4,11 +4,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "i.gifer.com", // anime posters
-      },
-      {
-        protocol: "https",
-        hostname: "media.kitsu.app", // movie posters
+        hostname: "media.kitsu.app", // posters of items added before AniList
       },
       {
         protocol: "https",

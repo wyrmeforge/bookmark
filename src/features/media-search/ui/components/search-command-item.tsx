@@ -1,7 +1,7 @@
-import dayjs from "dayjs";
 import Image from "next/image";
 import type { IListItem } from "@/entities/media/model/convex/constants";
-import { getTranslatedMediaUserStatus } from "@/shared/lib/helpers/get-translated-media-user-status";
+import { getFilterLabel } from "@/shared/config/media-filters";
+import { formatDate } from "@/shared/lib/helpers/format-date";
 import { CommandItem } from "@/shared/ui/command";
 
 interface SearchCommandItemProps {
@@ -35,11 +35,11 @@ const SearchCommandItem = ({ item, handleClick }: SearchCommandItemProps) => {
             {name}
           </div>
           <div className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-colors group-hover:bg-black group-hover:text-white">
-            {getTranslatedMediaUserStatus(status)}
+            {getFilterLabel(status)}
           </div>
         </div>
         <div className="text-md text-muted-foreground mt-1">
-          {dayjs(_creationTime).format("DD.MM.YYYY")}
+          {formatDate(_creationTime)}
         </div>
       </div>
     </CommandItem>

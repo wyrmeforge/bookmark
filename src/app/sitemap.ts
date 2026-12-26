@@ -1,30 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/shared/config/site";
+import { Routes } from "@/shared/enums/routes";
 
+// Only the public pages; everything else needs a signed-in user.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://bookmark-seven-peach.vercel.app/",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://bookmark-seven-peach.vercel.app/home",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://bookmark-seven-peach.vercel.app/friends",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://bookmark-seven-peach.vercel.app/sign-in",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://bookmark-seven-peach.vercel.app/sign-up",
-      lastModified: new Date().toISOString(),
-    },
-    {
-      url: "https://bookmark-seven-peach.vercel.app/forgot-password",
-      lastModified: new Date().toISOString(),
-    },
-  ];
+  return [Routes.SignIn, Routes.SignUp].map((route) => ({
+    url: `${SITE_URL}${route}`,
+  }));
 }
