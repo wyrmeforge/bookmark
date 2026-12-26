@@ -1,8 +1,8 @@
 "use client";
 
 import { api } from "@convex/api";
-import { useMutation } from "convex/react";
-import { useCallback, useEffect, useState } from "react";
+import { useQuery } from "convex/react";
+import { useCallback, useState } from "react";
 import type { IListItem } from "@/entities/media/model/convex/constants";
 import { StorageKeys } from "@/shared/enums/storage";
 import { useDebounce } from "@/shared/lib/hooks/user-debounce";
@@ -13,7 +13,11 @@ export const useMediaSearch = (): UseMediaSearchReturn => {
   const [searchValue, setSearchValue] = useState("");
   const debouncedValue = useDebounce(searchValue, 300);
 
-  const [results, setResults] = useState<IListItem[] | null>(null); // null = loading
+  // undefined = loading (or skipped while the input is empty)
+  const results = useQuery(
+    api.lists.searchMedia,
+    debouncedValue ? { value: debouncedValue } : "skip"
+  );
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // Recent search items, persisted in localStorage
@@ -28,27 +32,6 @@ export const useMediaSearch = (): UseMediaSearchReturn => {
       return [];
     }
   });
-
-  const searchMutation = useMutation(api.lists.searchMedia);
-
-  // Perform search query
-  const search = useCallback(
-    async (query: string) => {
-      if (!query) {
-        setResults(null); // reset results if input is empty
-        return;
-      }
-
-      setResults(null); // show loading state
-      try {
-        const res = await searchMutation({ value: query });
-        setResults(res || []);
-      } catch {
-        setResults([]);
-      }
-    },
-    [searchMutation]
-  );
 
   const handleSelect = useCallback((item: IListItem) => {
     // Update recent items, persist in localStorage
@@ -77,17 +60,13 @@ export const useMediaSearch = (): UseMediaSearchReturn => {
     setSearchValue("");
   }, []);
 
-  useEffect(() => {
-    search(debouncedValue);
-  }, [debouncedValue, search]);
-
   // Keyboard shortcut: open/close search dialog
   useOpenShortcut(() => setIsSearchOpen((prev) => !prev));
 
   // Derived flags for UI state
   const hasSearchInput = !!debouncedValue;
   const hasResults = Array.isArray(results) && results.length > 0;
-  const noResultsYet = results === null;
+  const noResultsYet = results === undefined;
   const hasRecentItems = recent.length > 0;
 
   return {

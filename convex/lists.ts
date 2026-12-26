@@ -1,7 +1,7 @@
 import { paginationOptsValidator } from "convex/server";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { getUserId } from "./helpers";
+import { getOwnedListItem, getUserId } from "./helpers";
 import {
   INDEX_NAMES,
   MEDIA_STATUS_VALUES,
@@ -72,7 +72,7 @@ export const getList = query({
  * Searches media items by name for the authenticated user
  * Limited to 5 results for performance
  */
-export const searchMedia = mutation({
+export const searchMedia = query({
   args: {
     value: v.optional(v.string()),
   },
@@ -119,6 +119,8 @@ export const updateListItem = mutation({
     ctx,
     { id, newData }
   ): Promise<{ success: boolean; error?: string }> => {
+    await getOwnedListItem(ctx, id);
+
     // Ensure at least one field is provided for update
     const hasUpdates = Object.values(newData).some(
       (value) => value !== undefined
@@ -143,6 +145,7 @@ export const updateListItem = mutation({
 export const deleteListItem = mutation({
   args: { id: v.id("lists") },
   handler: async (ctx, { id }): Promise<{ success: boolean }> => {
+    await getOwnedListItem(ctx, id);
     await ctx.db.delete(id);
     return { success: true };
   },
