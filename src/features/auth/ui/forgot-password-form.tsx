@@ -10,8 +10,8 @@ import { CardHeader, CardTitle } from "@/shared/ui/card";
 import { Form } from "@/shared/ui/form";
 import { FormInput } from "@/shared/ui/form-input";
 import { useResetPass } from "../lib/use-reset-pass";
+import type { ForgotPasswordFormValues } from "../model/schema/forgot-password";
 import {
-  type ForgotPasswordFormValues,
   ForgotPasswordStep1Schema,
   ForgotPasswordStep2Schema,
 } from "../model/schema/forgot-password";
@@ -66,7 +66,7 @@ const ForgotPasswordForm = () => {
         <CardHeader className="px-0 text-center">
           <CardTitle className="text-2xl">Відновлення паролю</CardTitle>
           <div className="flex flex-row items-center justify-center gap-2">
-            <div className="text-center text-grey text-sm">{description}</div>
+            <div className="text-grey text-center text-sm">{description}</div>
           </div>
         </CardHeader>
         <div className="mb-6 flex flex-col gap-6">

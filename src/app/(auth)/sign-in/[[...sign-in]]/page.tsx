@@ -6,8 +6,6 @@ export const metadata: Metadata = {
   description: "Форма авторизації - YOKOSO",
 };
 
-const SignIn = () => {
-  return <SignInForm />;
-};
+const SignIn = () => <SignInForm />;
 
 export default SignIn;

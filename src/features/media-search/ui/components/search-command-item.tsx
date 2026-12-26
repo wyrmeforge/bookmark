@@ -5,8 +5,8 @@ import { getTranslatedMediaUserStatus } from "@/shared/lib/helpers/get-translate
 import { CommandItem } from "@/shared/ui/command";
 
 interface SearchCommandItemProps {
-  item: IListItem;
   handleClick: () => void;
+  item: IListItem;
 }
 
 const SearchCommandItem = ({ item, handleClick }: SearchCommandItemProps) => {
@@ -14,7 +14,7 @@ const SearchCommandItem = ({ item, handleClick }: SearchCommandItemProps) => {
 
   return (
     <CommandItem
-      className="group flex items-start gap-3 rounded-md p-2 transition-colors hover:cursor-pointer hover:bg-muted/80 focus:bg-muted/10"
+      className="group hover:bg-muted/80 focus:bg-muted/10 flex items-start gap-3 rounded-md p-2 transition-colors hover:cursor-pointer"
       onSelect={handleClick}
       tabIndex={0}
     >
@@ -31,14 +31,14 @@ const SearchCommandItem = ({ item, handleClick }: SearchCommandItemProps) => {
       )}
       <div className="flex h-24 flex-1 flex-col justify-between">
         <div className="flex items-center justify-between gap-2">
-          <div className="truncate font-semibold text-base leading-snug">
+          <div className="truncate text-base leading-snug font-semibold">
             {name}
           </div>
-          <div className="whitespace-nowrap rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foreground text-xs transition-colors group-hover:bg-black group-hover:text-white">
+          <div className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-colors group-hover:bg-black group-hover:text-white">
             {getTranslatedMediaUserStatus(status)}
           </div>
         </div>
-        <div className="mt-1 text-md text-muted-foreground">
+        <div className="text-md text-muted-foreground mt-1">
           {dayjs(_creationTime).format("DD.MM.YYYY")}
         </div>
       </div>

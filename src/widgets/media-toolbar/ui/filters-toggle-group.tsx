@@ -5,12 +5,8 @@ import type { TMediaStatus } from "@/entities/media/model/convex/constants";
 import { StorageKeys } from "@/shared/enums/storage";
 import { useMobile } from "@/shared/lib/hooks/use-mobile";
 import { cn } from "@/shared/lib/utils";
-import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-} from "@/shared/ui/carousel";
+import type { CarouselApi } from "@/shared/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/shared/ui/carousel";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
 import { useFilters } from "../model/use-filters";
 
@@ -28,7 +24,8 @@ const FiltersToggleGroup = () => {
     carouselApi?.scrollTo(idx);
   };
 
-  const handleChange = (value: TMediaStatus) => {
+  // Radix ToggleGroup passes "" when the active item is clicked again
+  const handleChange = (value: TMediaStatus | "") => {
     if (!value) {
       return;
     }
@@ -49,7 +46,7 @@ const FiltersToggleGroup = () => {
           <ToggleGroupItem
             aria-label={key}
             className={cn(
-              "relative inline-flex w-full items-center justify-center whitespace-nowrap rounded-none px-4 py-2 text-muted-foreground data-[state=on]:bg-transparent",
+              "text-muted-foreground relative inline-flex w-full items-center justify-center rounded-none px-4 py-2 whitespace-nowrap data-[state=on]:bg-transparent",
               {
                 "z-10 before:absolute before:-bottom-[1px] before:left-0 before:w-full before:border-b before:border-b-white":
                   currentFilter === key,
@@ -61,7 +58,7 @@ const FiltersToggleGroup = () => {
             {icon}
             <span className="ml-2">{title}</span>
             <div
-              className={cn("ml-2 text-muted-foreground", {
+              className={cn("text-muted-foreground ml-2", {
                 "text-white": currentFilter === key,
               })}
             >
@@ -74,7 +71,7 @@ const FiltersToggleGroup = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-40 h-16 bg-background p-1 shadow-2xl">
+    <div className="bg-background fixed inset-0 z-40 h-16 p-1 shadow-2xl">
       <Carousel
         className="relative w-full p-2"
         opts={{
@@ -100,7 +97,7 @@ const FiltersToggleGroup = () => {
                 <ToggleGroupItem
                   aria-label={key}
                   className={cn(
-                    "relative inline-flex cursor-pointer select-none items-center justify-center whitespace-nowrap rounded-none px-0 py-2 text-muted-foreground data-[state=on]:bg-transparent md:px-4",
+                    "text-muted-foreground relative inline-flex cursor-pointer items-center justify-center rounded-none px-0 py-2 whitespace-nowrap select-none data-[state=on]:bg-transparent md:px-4",
                     {
                       "z-10 before:absolute before:bottom-0 before:left-0 before:w-1/2 before:translate-x-1/2 before:border-b-2 before:border-b-white":
                         currentFilter === key,

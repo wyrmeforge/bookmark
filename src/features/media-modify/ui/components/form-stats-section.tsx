@@ -7,7 +7,7 @@ interface IMediaStatsSectionProps {
 export const FormStatsSection = ({
   animeEpisodes,
 }: IMediaStatsSectionProps) => (
-  <div className="space-y-3 rounded-lg bg-muted/30 p-4">
+  <div className="bg-muted/30 space-y-3 rounded-lg p-4">
     <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
       <FormStepperInput
         hideMaxValue

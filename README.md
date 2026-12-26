@@ -22,14 +22,14 @@ The code in `src/` follows Feature-Sliced Design: `app`, `widgets`, `features`, 
 
 ## Scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Next.js dev server |
-| `npm run build` | Production build |
-| `npm run convex` | Convex dev deployment, watches `convex/` |
-| `npm run convex:deploy` | Deploy Convex functions to production |
-| `npm run lint:check` | Lint and format check |
-| `npm run lint:fix` | Fix lint and format issues |
+| Script                  | What it does                             |
+| ----------------------- | ---------------------------------------- |
+| `npm run dev`           | Next.js dev server                       |
+| `npm run build`         | Production build                         |
+| `npm run convex`        | Convex dev deployment, watches `convex/` |
+| `npm run convex:deploy` | Deploy Convex functions to production    |
+| `npm run lint:check`    | Lint and format check                    |
+| `npm run lint:fix`      | Fix lint and format issues               |
 
 ## Shortcuts
 

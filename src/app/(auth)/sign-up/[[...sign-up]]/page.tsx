@@ -6,8 +6,6 @@ export const metadata: Metadata = {
   description: "Форма реєстрації - YOKOSO",
 };
 
-const SignUp = () => {
-  return <SignUpForm />;
-};
+const SignUp = () => <SignUpForm />;
 
 export default SignUp;

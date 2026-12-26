@@ -3,11 +3,11 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Routes } from "@/shared/enums/routes";
 import type { ForgotPasswordFormValues } from "../model/schema/forgot-password";
-import {
-  RESET_STRATEGY,
-  type UseResetPassProps,
-  type UseResetPassReturn,
+import type {
+  UseResetPassProps,
+  UseResetPassReturn,
 } from "../model/types/forgot-password";
+import { RESET_STRATEGY } from "../model/types/forgot-password";
 
 export const useResetPass = ({
   setIsResetInitiated,

@@ -16,9 +16,9 @@ import { useMediaActions } from "../model/use-media-actions";
 import { StatusSubMenu } from "./components/status-sub-menu";
 
 interface ICardMenuProps {
-  mediaItem: IListItem;
   handleOpen: (isOpen: boolean) => void;
   isHovered: boolean;
+  mediaItem: IListItem;
 }
 
 const CardMenu = ({ mediaItem, isHovered, handleOpen }: ICardMenuProps) => {
@@ -66,9 +66,9 @@ const CardMenu = ({ mediaItem, isHovered, handleOpen }: ICardMenuProps) => {
           onSelect={handleToggleFavorite}
         >
           {isFavorite ? (
-            <HeartCrack className="mr-2 h-4 w-4 hover:animate-jump-out" />
+            <HeartCrack className="hover:animate-jump-out mr-2 h-4 w-4" />
           ) : (
-            <Heart className="mr-2 h-4 w-4 animate-jump-out" />
+            <Heart className="animate-jump-out mr-2 h-4 w-4" />
           )}
           <span>{isFavorite ? "Видалити з" : "Додати до"} улюблених</span>
         </DropdownMenuItem>

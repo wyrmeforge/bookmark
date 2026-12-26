@@ -52,7 +52,7 @@ export const MediaSearch = () => {
         >
           <Search size={16} />
           Пошук...
-          <kbd className="ml-auto hidden rounded border px-1 text-muted-foreground text-xs sm:inline-block">
+          <kbd className="text-muted-foreground ml-auto hidden rounded border px-1 text-xs sm:inline-block">
             Ctrl+K
           </kbd>
         </Button>

@@ -9,10 +9,8 @@ import { Form } from "@/shared/ui/form";
 import { FormCheckbox } from "@/shared/ui/form-checkbox";
 import { FormInput } from "@/shared/ui/form-input";
 import { useLogin } from "../lib/use-login";
-import {
-  SignInFormSchema,
-  type SignInFormValues,
-} from "../model/schema/sign-in";
+import type { SignInFormValues } from "../model/schema/sign-in";
+import { SignInFormSchema } from "../model/schema/sign-in";
 import { SignInFormFields } from "../model/types/sign-in";
 import { FormFooter } from "./components/form-footer";
 import { FormHeader } from "./components/form-header";

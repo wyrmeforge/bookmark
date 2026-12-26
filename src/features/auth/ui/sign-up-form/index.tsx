@@ -4,10 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Form } from "@/shared/ui/form";
-import {
-  SignUpFormSchema,
-  type SignUpFormValues,
-} from "../../model/schema/sign-up";
+import type { SignUpFormValues } from "../../model/schema/sign-up";
+import { SignUpFormSchema } from "../../model/schema/sign-up";
 import { SignUpFlowSteps, SignUpFormFields } from "../../model/types/sign-up";
 import { RegistrationStep } from "./registration-step";
 import { VerificationStep } from "./verification-step";

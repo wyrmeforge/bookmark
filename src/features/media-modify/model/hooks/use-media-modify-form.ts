@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
 interface IUseMediaModifyFormLifecycleProps {
-  isSubmitSuccessful: boolean;
   isDialogOpen: boolean;
+  isSubmitSuccessful: boolean;
   reset: () => void;
 }
 

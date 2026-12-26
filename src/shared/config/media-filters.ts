@@ -1,3 +1,4 @@
+import type { LucideProps } from "lucide-react";
 import {
   AlarmClockIcon,
   CalendarXIcon,
@@ -5,7 +6,6 @@ import {
   EyeIcon,
   GoalIcon,
   HeartIcon,
-  type LucideProps,
   SwordIcon,
 } from "lucide-react";
 import type { ForwardRefExoticComponent, RefAttributes } from "react";
@@ -22,10 +22,10 @@ interface ColorClasses {
 }
 
 export interface IMediaStatusFilterItem {
+  color: ColorClasses;
+  icon: IconComponent;
   key: TMediaStatus;
   label: string;
-  icon: IconComponent;
-  color: ColorClasses;
 }
 
 export const MEDIA_STATUS_FILTERS: readonly IMediaStatusFilterItem[] = [

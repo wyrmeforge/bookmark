@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/shared/ui/card";
 
 const AuthFormTemplate = ({ children }: PropsWithChildren) => (
   <div className="relative flex min-h-svh flex-row gap-4 overflow-hidden">
-    <div className="absolute top-4 left-4 z-20 hidden flex-row items-center gap-1 font-bold text-primary text-xl md:top-10 md:left-10 md:flex">
+    <div className="text-primary absolute top-4 left-4 z-20 hidden flex-row items-center gap-1 text-xl font-bold md:top-10 md:left-10 md:flex">
       <WebhookIcon size={36} /> YOOKOSO
     </div>
     <div className="flex w-full items-center justify-center">

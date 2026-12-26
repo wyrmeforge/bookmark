@@ -2,8 +2,8 @@ import Image from "next/image";
 
 interface MediaPosterProps {
   alt: string;
-  src: string;
   priority: boolean;
+  src: string;
 }
 
 export const MediaPoster = ({ alt, src, priority }: MediaPosterProps) => (

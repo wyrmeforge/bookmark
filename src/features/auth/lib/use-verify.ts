@@ -3,11 +3,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Routes } from "@/shared/enums/routes";
 import type { SignUpFormValues } from "../model/schema/sign-up";
-import {
-  type ISignUpStepProps,
-  SignUpFlowSteps,
-  type UseVerifyReturn,
-} from "../model/types/sign-up";
+import type { ISignUpStepProps, UseVerifyReturn } from "../model/types/sign-up";
+import { SignUpFlowSteps } from "../model/types/sign-up";
 
 export const useVerify = ({
   setFlowStep,

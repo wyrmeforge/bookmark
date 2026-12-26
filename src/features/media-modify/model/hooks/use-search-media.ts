@@ -4,18 +4,18 @@ import { fetcher } from "@/shared/api/graphql-client";
 import { SEARCH_MEDIA_QUERY } from "../api/search-media-query";
 
 interface MediaItem {
+  bannerImage?: string;
+  coverImage: {
+    extraLarge: string;
+  };
+  episodes?: number;
+  genres: string[];
   id: number;
+  seasonYear?: number;
   title: {
     english?: string;
     native: string;
   };
-  coverImage: {
-    extraLarge: string;
-  };
-  bannerImage?: string;
-  episodes?: number;
-  genres: string[];
-  seasonYear?: number;
 }
 
 interface SearchMediaResponse {

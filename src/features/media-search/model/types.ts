@@ -1,18 +1,18 @@
 import type { IListItem } from "@/entities/media/model/convex/constants";
 
 export interface UseMediaSearchReturn {
-  searchValue: string;
-  setSearchValue: (value: string) => void;
   debouncedValue: string;
-  results: IListItem[];
-  recent: IListItem[];
+  handleSelect: (item: IListItem) => void;
+  isInitEmpty: boolean;
   isLoading: boolean;
   isResultsEmpty: boolean;
-  isInitEmpty: boolean;
+  isSearchOpen: boolean;
+  onRecentSelect: (mediaId: string) => void;
+  recent: IListItem[];
+  results: IListItem[];
+  searchValue: string;
+  setIsSearchOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setSearchValue: (value: string) => void;
   showRecentItems: boolean;
   showResults: boolean;
-  onRecentSelect: (mediaId: string) => void;
-  handleSelect: (item: IListItem) => void;
-  isSearchOpen: boolean;
-  setIsSearchOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }

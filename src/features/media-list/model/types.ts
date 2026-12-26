@@ -4,11 +4,11 @@ import type {
 } from "@/entities/media/model/convex/constants";
 
 export interface UseMediaActionsProps {
-  mediaItemId: TMediaId;
   isFavorite?: boolean;
+  mediaItemId: TMediaId;
 }
 
 export interface UseMediaActionsReturn {
-  toggleFavorite: () => Promise<void>;
   changeStatus: (newStatus: TMediaStatus) => Promise<void>;
+  toggleFavorite: () => Promise<void>;
 }

@@ -5,8 +5,8 @@ import { Button } from "@/shared/ui/button";
 import { FormInput } from "@/shared/ui/form-input";
 
 interface IPasswordInputProps {
-  name: string;
   label: string;
+  name: string;
 }
 
 const PasswordInput = ({ name, label }: IPasswordInputProps) => {

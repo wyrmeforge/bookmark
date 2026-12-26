@@ -6,8 +6,6 @@ export const metadata: Metadata = {
   description: "Форма відновлення паролю - YOKOSO",
 };
 
-const SignUp = () => {
-  return <ForgotPasswordForm />;
-};
+const SignUp = () => <ForgotPasswordForm />;
 
 export default SignUp;

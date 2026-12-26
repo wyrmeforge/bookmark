@@ -6,8 +6,8 @@ import type { TMediaModifyFormValues } from "@/features/media-modify/model/helpe
 import { mapCreateMediaPayload } from "./create-media.mapper";
 
 interface CreateListItemResponse {
-  success?: boolean;
   error?: string | "ITEM_ALREADY_EXISTS";
+  success?: boolean;
 }
 
 interface IUseCreateMediaReturn {
@@ -19,12 +19,12 @@ export const useCreateMedia = (): IUseCreateMediaReturn => {
 
   const handleMutationResult = useCallback(
     (response: CreateListItemResponse, mediaName: string) => {
-      if (response?.success) {
+      if (response.success) {
         toast.success("Успішно додано!", { description: mediaName });
         return;
       }
 
-      if (response?.error === "ITEM_ALREADY_EXISTS") {
+      if (response.error === "ITEM_ALREADY_EXISTS") {
         toast.error("Не вдалось додати!", {
           description: "Це аніме вже є у вашому списку.",
         });
@@ -47,7 +47,10 @@ export const useCreateMedia = (): IUseCreateMediaReturn => {
         handleMutationResult(response, payload.name);
       } catch (error) {
         toast.error("Не вдалось додати!", {
-          description: (error as Error)?.message ?? "Сталася невідома помилка.",
+          description:
+            error instanceof Error
+              ? error.message
+              : "Сталася невідома помилка.",
         });
       }
     },

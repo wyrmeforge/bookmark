@@ -9,8 +9,8 @@ import { CardBadges } from "./card-badges";
 import { CardMenu } from "./card-menu";
 
 interface MediaCardProps {
-  mediaData: IListItem;
   itemIdx: number;
+  mediaData: IListItem;
 }
 
 const MediaCard = ({ mediaData, itemIdx }: MediaCardProps) => {

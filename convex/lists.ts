@@ -164,29 +164,17 @@ export const getListModulesCount = query({
       .withIndex(INDEX_NAMES.LISTS_BY_USER, (q) => q.eq("user", userId))
       .collect();
 
-    // Initialize status counts for each status value
-    const statusCounts: Record<string, number> = MEDIA_STATUS_VALUES.reduce(
-      (acc, status) => {
-        acc[status] = 0;
-        return acc;
-      },
-      {} as Record<string, number>
-    );
+    const statusCounts = Object.fromEntries(
+      MEDIA_STATUS_VALUES.map((status) => [status, 0])
+    ) as Record<(typeof MEDIA_STATUS_VALUES)[number], number>;
 
-    // Count items by status and favorite
     for (const item of allLists) {
       if (item.isFavorite) {
-        statusCounts[MEDIA_STATUSES.FAVORITE]++;
+        statusCounts[MEDIA_STATUSES.FAVORITE] += 1;
       }
 
-      if (
-        item.status &&
-        item.status !== MEDIA_STATUSES.ALL &&
-        MEDIA_STATUS_VALUES.includes(
-          item.status as (typeof MEDIA_STATUS_VALUES)[number]
-        )
-      ) {
-        statusCounts[item.status]++;
+      if (item.status !== MEDIA_STATUSES.ALL) {
+        statusCounts[item.status] += 1;
       }
     }
 

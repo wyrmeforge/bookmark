@@ -9,17 +9,15 @@ export const metadata: Metadata = {
   description: "Головна сторінка | YOOKOSO",
 };
 
-const HomePage = async () => {
-  return (
-    <div className="flex h-full flex-row">
-      <SidebarLeft />
-      <div className="mx-auto flex h-full w-full flex-col">
-        <MediaToolbar />
-        <MediaList />
-      </div>
-      <SidebarRight />
+const HomePage = async () => (
+  <div className="flex h-full flex-row">
+    <SidebarLeft />
+    <div className="mx-auto flex h-full w-full flex-col">
+      <MediaToolbar />
+      <MediaList />
     </div>
-  );
-};
+    <SidebarRight />
+  </div>
+);
 
 export default HomePage;

@@ -18,7 +18,7 @@ const EmptyMediaList = ({ currentFilter }: IEmptyMediaListProps) => (
       src={empty_list_image}
     />
     <div className="z-10 mb-6 flex flex-col items-center gap-2">
-      <h2 className="animate-fade-in font-semibold text-2xl text-muted-foreground">
+      <h2 className="animate-fade-in text-muted-foreground text-2xl font-semibold">
         Здається тут порожньо...
       </h2>
     </div>

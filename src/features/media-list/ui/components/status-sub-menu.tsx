@@ -16,8 +16,8 @@ import {
 import { useMediaActions } from "../../model/use-media-actions";
 
 interface IStatusSubMenuProps {
-  mediaItemId: TMediaId;
   currentStatus: TMediaStatus;
+  mediaItemId: TMediaId;
 }
 
 const StatusSubMenu = ({ mediaItemId, currentStatus }: IStatusSubMenuProps) => {

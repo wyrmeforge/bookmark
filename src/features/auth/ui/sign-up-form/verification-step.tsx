@@ -7,11 +7,8 @@ import { CardHeader, CardTitle } from "@/shared/ui/card";
 import { FormInputOTP } from "@/shared/ui/form-input-otp";
 import { useVerify } from "../../lib/use-verify";
 import type { SignUpFormValues } from "../../model/schema/sign-up";
-import {
-  type ISignUpStepProps,
-  SignUpFlowSteps,
-  SignUpFormFields,
-} from "../../model/types/sign-up";
+import type { ISignUpStepProps } from "../../model/types/sign-up";
+import { SignUpFlowSteps, SignUpFormFields } from "../../model/types/sign-up";
 
 const VerificationStep = ({ setFlowStep }: ISignUpStepProps) => {
   const { handleSubmit } = useFormContext<SignUpFormValues>();
@@ -27,7 +24,7 @@ const VerificationStep = ({ setFlowStep }: ISignUpStepProps) => {
     <form className="w-full px-4 py-6 md:px-10" onSubmit={onSubmit}>
       <CardHeader className="px-0 text-center">
         <CardTitle className="text-2xl">Верифікація</CardTitle>
-        <div className="flex flex-row items-center justify-center text-center text-grey text-sm">
+        <div className="text-grey flex flex-row items-center justify-center text-center text-sm">
           Введіть верифікаційний код відправлений вам на пошту
         </div>
       </CardHeader>

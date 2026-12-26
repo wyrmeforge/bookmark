@@ -5,11 +5,11 @@ import { toast } from "sonner";
 import { Routes } from "@/shared/enums/routes";
 import { SIGN_UP_ERROR_MESSAGES } from "../config/sign-up";
 import type { SignUpFormValues } from "../model/schema/sign-up";
-import {
-  type ISignUpStepProps,
-  SignUpFlowSteps,
-  type UseRegistrationReturn,
+import type {
+  ISignUpStepProps,
+  UseRegistrationReturn,
 } from "../model/types/sign-up";
+import { SignUpFlowSteps } from "../model/types/sign-up";
 
 const getErrorMessage = (code?: string) =>
   SIGN_UP_ERROR_MESSAGES[code ?? ""] ?? "Сталася помилка. Спробуйте ще раз.";

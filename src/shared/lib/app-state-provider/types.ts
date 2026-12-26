@@ -5,14 +5,14 @@ import type {
 
 export interface IAppState {
   currentFilter: TMediaStatus;
-  list: IListItem[] | null;
   isCreateSheetOpen: boolean;
+  list: IListItem[] | null;
 }
 
 export interface IAppStateContextProps extends IAppState {
+  toggleCreateSheet: () => void;
   updateFilter: (filter: TMediaStatus) => void;
   updateList: (list: IListItem[] | null) => void;
-  toggleCreateSheet: () => void;
 }
 
 export type AppStateAction =

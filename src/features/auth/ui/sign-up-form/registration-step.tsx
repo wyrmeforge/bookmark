@@ -6,10 +6,8 @@ import { Button } from "@/shared/ui/button";
 import { FormInput } from "@/shared/ui/form-input";
 import { useRegistration } from "../../lib/use-registration";
 import type { SignUpFormValues } from "../../model/schema/sign-up";
-import {
-  type ISignUpStepProps,
-  SignUpFormFields,
-} from "../../model/types/sign-up";
+import type { ISignUpStepProps } from "../../model/types/sign-up";
+import { SignUpFormFields } from "../../model/types/sign-up";
 import { FormFooter } from "../components/form-footer";
 import { FormHeader } from "../components/form-header";
 import { PasswordInput } from "../components/password-input";

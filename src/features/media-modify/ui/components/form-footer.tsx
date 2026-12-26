@@ -6,9 +6,9 @@ interface IFormFooterProps {
 }
 
 export const FormFooter = ({ isCreateForm }: IFormFooterProps) => (
-  <DialogFooter className="sticky bottom-0 flex flex-row gap-2 border-muted border-t bg-background p-4">
+  <DialogFooter className="border-muted bg-background sticky bottom-0 flex flex-row gap-2 border-t p-4">
     <DialogClose
-      className="w-full rounded-md border border-muted px-4 py-2 font-medium text-sm transition-colors hover:text-red-800"
+      className="border-muted w-full rounded-md border px-4 py-2 text-sm font-medium transition-colors hover:text-red-800"
       type="button"
     >
       Скасувати

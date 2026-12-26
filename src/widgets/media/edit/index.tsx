@@ -39,9 +39,7 @@ const EditMedia = ({ mediaItem }: IEditMediaProps) => {
   }, [mediaItem]);
 
   const onSubmit = (data: TMediaModifyFormValues) => {
-    if (mediaItem?._id) {
-      editUnity(mediaItem._id, data);
-    }
+    editUnity(mediaItem._id, data);
   };
 
   return (

@@ -1,7 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HeartIcon } from "lucide-react";
 import { useMemo } from "react";
-import { type SubmitHandler, useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { MEDIA_STATUS_FILTERS } from "@/shared/config/media-filters";
 import { useAppState } from "@/shared/lib/app-state-provider";
 import { DialogContent } from "@/shared/ui/dialog";
@@ -10,11 +11,8 @@ import { FormCheckbox } from "@/shared/ui/form-checkbox";
 import { FormInput } from "@/shared/ui/form-input";
 import { FormSelect } from "@/shared/ui/form-select";
 import { FormTextarea } from "@/shared/ui/form-textarea";
-import {
-  formDefaultValues,
-  ModifyFormSchema,
-  type TMediaModifyFormValues,
-} from "../model/helpers";
+import type { TMediaModifyFormValues } from "../model/helpers";
+import { formDefaultValues, ModifyFormSchema } from "../model/helpers";
 import { useAutoFillCounts } from "../model/hooks/use-autofill-counts";
 import { useMediaModifyFormLifecycle } from "../model/hooks/use-media-modify-form";
 import { FormFooter } from "./components/form-footer";
@@ -23,9 +21,9 @@ import { FormSearch } from "./components/form-search";
 import { FormStatsSection } from "./components/form-stats-section";
 
 interface IMediaModifyFormProps {
+  initialValues?: Partial<TMediaModifyFormValues>;
   onSubmit: SubmitHandler<TMediaModifyFormValues>;
   variant: "create" | "edit";
-  initialValues?: Partial<TMediaModifyFormValues>;
 }
 
 export const MediaModifyForm = ({
@@ -102,7 +100,7 @@ export const MediaModifyForm = ({
               label="Статус"
               name="status"
             />
-            <div className="space-y-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted">
+            <div className="bg-muted/30 hover:bg-muted space-y-3 rounded-lg p-4 transition-all">
               <FormInput
                 label="Власна назва"
                 name="name"
@@ -115,7 +113,7 @@ export const MediaModifyForm = ({
               />
             </div>
             <FormStatsSection animeEpisodes={selectedAnime.episodes} />
-            <div className="space-y-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted">
+            <div className="bg-muted/30 hover:bg-muted space-y-3 rounded-lg p-4 transition-all">
               <FormCheckbox
                 checkedIcon={<HeartIcon fill="red" />}
                 label={

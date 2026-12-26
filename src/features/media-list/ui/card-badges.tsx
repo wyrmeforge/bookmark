@@ -63,7 +63,7 @@ const CardBadges = ({
         return (
           <Badge
             className={cn(
-              "h-full translate-y-[-6px] transform rounded-none rounded-br-lg rounded-bl-lg border border-muted-foreground px-0.5 opacity-0 transition-all duration-300 ease-out hover:cursor-default group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100",
+              "border-muted-foreground h-full translate-y-[-6px] transform rounded-none rounded-br-lg rounded-bl-lg border px-0.5 opacity-0 transition-all duration-300 ease-out group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 hover:cursor-default",
               {
                 "translate-y-0 opacity-100": !isAllFilter || isHovered,
               }

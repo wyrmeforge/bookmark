@@ -7,8 +7,8 @@ import {
 } from "@/shared/ui/command";
 
 interface RecentItemsProps {
-  recent: IListItem[];
   onRecentSelect: (mediaId: string) => void;
+  recent: IListItem[];
 }
 
 const RecentItems = ({ recent, onRecentSelect }: RecentItemsProps) => (
@@ -16,7 +16,7 @@ const RecentItems = ({ recent, onRecentSelect }: RecentItemsProps) => (
     <CommandGroup heading="Останні">
       {recent.map((item) => (
         <CommandItem
-          className="flex items-center gap-2 rounded-md p-2 hover:cursor-pointer hover:bg-muted/50"
+          className="hover:bg-muted/50 flex items-center gap-2 rounded-md p-2 hover:cursor-pointer"
           key={item._id}
           onSelect={() => onRecentSelect(item.mediaApiId)}
           tabIndex={0}

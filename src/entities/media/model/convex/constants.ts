@@ -14,22 +14,22 @@ export type TMediaStatus = (typeof MEDIA_STATUS_VALUES)[number];
 export type TMediaId = Doc<"lists">["_id"];
 
 export interface IListItemCommon {
+  comment?: string;
+  episodesCount?: number;
+  image: string;
+  isFavorite?: boolean;
   mediaApiId: string;
   name: string;
-  image: string;
-  status: TMediaStatus;
-  isFavorite?: boolean;
   rate?: number;
+  status: TMediaStatus;
   viewedCount?: number;
-  episodesCount?: number;
   website?: string;
-  comment?: string;
 }
 
 export interface IListItem extends IListItemCommon {
-  user: string;
-  _id: TMediaId;
   _creationTime: number;
+  _id: TMediaId;
+  user: string;
 }
 export interface ICreateListItem extends IListItemCommon {}
 

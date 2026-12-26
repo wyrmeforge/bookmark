@@ -1,7 +1,7 @@
 import { z as u } from "zod";
 
-const UPPERCASE_REGEX = /[A-Z]/;
-const DIGIT_REGEX = /[0-9]/;
+const UPPERCASE_REGEX = /[A-Z]/u;
+const DIGIT_REGEX = /[0-9]/u;
 
 export const emailField = u
   .string({ required_error: "Поле обов'язкове" })

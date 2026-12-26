@@ -33,7 +33,7 @@ export default function MinimalNav() {
         <div className="flex h-14 w-fit items-center gap-4 rounded-full border border-white/10 bg-black/70 p-2 px-4 shadow-xl backdrop-blur-md md:flex">
           <div className="flex flex-row items-center gap-2">
             <WebhookIcon className="h-6 w-6" />
-            <p className="hidden font-bold text-sm md:block">YOOKOSO</p>
+            <p className="hidden text-sm font-bold md:block">YOOKOSO</p>
           </div>
         </div>
       </div>

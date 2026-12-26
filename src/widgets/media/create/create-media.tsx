@@ -11,8 +11,8 @@ import { Dialog, DialogTrigger } from "@/shared/ui/dialog";
 import { useCreateMedia } from "./model/use-create-media";
 
 interface ICreateMediaProps {
-  initialStatus?: TMediaStatus;
   customTrigger?: ReactNode;
+  initialStatus?: TMediaStatus;
 }
 
 const CreateMedia = ({ customTrigger }: ICreateMediaProps) => {
