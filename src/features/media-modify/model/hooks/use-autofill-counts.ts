@@ -18,6 +18,6 @@ export const useAutoFillCounts = ({
     const episodesCount = selectedAnime?.episodes ? selectedAnime.episodes : 0;
 
     setValue("viewedCount", viewedCount);
-    setValue("episode", episodesCount);
+    setValue("watchedEpisodes", episodesCount);
   }, [isCompleted, selectedAnime, setValue]);
 };

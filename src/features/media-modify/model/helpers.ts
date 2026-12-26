@@ -1,5 +1,5 @@
 import { z as u } from "zod";
-import { MEDIA_STATUS_VALUES } from "@/entities/media/model/convex/constants";
+import { LIST_STATUSES } from "@/entities/media/model/convex/constants";
 
 export const ModifyFormSchema = u.object({
   unity_info: u.object({
@@ -13,9 +13,9 @@ export const ModifyFormSchema = u.object({
   viewedCount: u.number().optional(),
   website: u.string().optional(),
   rate: u.number().optional(),
-  status: u.enum(MEDIA_STATUS_VALUES),
+  status: u.enum(LIST_STATUSES),
   isFavorite: u.boolean().optional(),
-  episode: u.number().optional(),
+  watchedEpisodes: u.number().optional(),
   comment: u.string().optional(),
 });
 
@@ -34,7 +34,7 @@ export const formDefaultValues = {
   rate: undefined,
   status: "scheduled",
   isFavorite: false,
-  episode: undefined,
+  watchedEpisodes: undefined,
   website: "",
   comment: "",
 } as const satisfies TMediaModifyFormValues;

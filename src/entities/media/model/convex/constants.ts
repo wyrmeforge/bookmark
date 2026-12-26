@@ -1,37 +1,21 @@
-import type { Doc } from "@convex/dataModel";
+import type { api } from "@convex/api";
+import type { Doc, Id } from "@convex/dataModel";
+import type { FunctionArgs } from "convex/server";
 
-export const MEDIA_STATUS_VALUES = [
-  "all",
-  "scheduled",
-  "watching",
-  "postponed",
-  "abandoned",
-  "completed",
-  "favorite",
-] as const;
+export {
+  isListStatus,
+  LIST_FILTERS,
+  LIST_STATUSES,
+  type ListFilter as TMediaFilter,
+  type ListStatus as TMediaStatus,
+} from "@convex/shared/enums";
 
-export type TMediaStatus = (typeof MEDIA_STATUS_VALUES)[number];
-export type TMediaId = Doc<"lists">["_id"];
+export type TMediaId = Id<"lists">;
 
-export interface IListItemCommon {
-  comment?: string;
-  episodesCount?: number;
-  image: string;
-  isFavorite?: boolean;
-  mediaApiId: string;
-  name: string;
-  rate?: number;
-  status: TMediaStatus;
-  viewedCount?: number;
-  website?: string;
-}
+export type IListItem = Doc<"lists">;
 
-export interface IListItem extends IListItemCommon {
-  _creationTime: number;
-  _id: TMediaId;
-  user: string;
-}
-export interface ICreateListItem extends IListItemCommon {}
+export type ICreateListItem = FunctionArgs<typeof api.lists.createListItem>;
 
-export interface IUpdateListItem
-  extends Partial<Omit<IListItemCommon, "image">> {}
+export type IUpdateListItem = FunctionArgs<
+  typeof api.lists.updateListItem
+>["newData"];

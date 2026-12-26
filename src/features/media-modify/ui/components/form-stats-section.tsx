@@ -17,7 +17,12 @@ export const FormStatsSection = ({
         name="viewedCount"
       />
       <FormStepperInput label="Оцінка" max={10} min={0} name="rate" />
-      <FormStepperInput label="Серій" max={animeEpisodes} name="episode" />
+      <FormStepperInput
+        label="Переглянуто серій"
+        max={animeEpisodes}
+        min={0}
+        name="watchedEpisodes"
+      />
     </div>
   </div>
 );

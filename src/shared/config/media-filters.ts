@@ -9,7 +9,11 @@ import {
   SwordIcon,
 } from "lucide-react";
 import type { ForwardRefExoticComponent, RefAttributes } from "react";
-import type { TMediaStatus } from "@/entities/media/model/convex/constants";
+import type {
+  TMediaFilter,
+  TMediaStatus,
+} from "@/entities/media/model/convex/constants";
+import { isListStatus } from "@/entities/media/model/convex/constants";
 
 type IconComponent = ForwardRefExoticComponent<
   Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
@@ -24,7 +28,7 @@ interface ColorClasses {
 export interface IMediaStatusFilterItem {
   color: ColorClasses;
   icon: IconComponent;
-  key: TMediaStatus;
+  key: TMediaFilter;
   label: string;
 }
 
@@ -100,3 +104,12 @@ export const MEDIA_STATUS_FILTERS: readonly IMediaStatusFilterItem[] = [
     },
   },
 ];
+
+/** The filters that are real statuses, for status pickers. */
+export const MEDIA_STATUS_OPTIONS = MEDIA_STATUS_FILTERS.filter(
+  (item): item is IMediaStatusFilterItem & { key: TMediaStatus } =>
+    isListStatus(item.key)
+);
+
+export const getFilterLabel = (key: string) =>
+  MEDIA_STATUS_FILTERS.find((item) => item.key === key)?.label ?? "";

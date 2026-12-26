@@ -2,21 +2,21 @@ import { paginationOptsValidator } from "convex/server";
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { getOwnedListItem, getUserId } from "./helpers";
+import type { ListFilter } from "./shared/enums";
+import { INDEX_NAMES, LIST_FILTERS } from "./shared/enums";
 import {
-  INDEX_NAMES,
-  MEDIA_STATUS_VALUES,
-  MEDIA_STATUSES,
-} from "./shared/enums";
-import { createListItemArgs, updateListItemArgs } from "./validators/list_item";
+  createListItemArgs,
+  filterValidator,
+  updateListItemArgs,
+} from "./validators/list_item";
 
-// Error messages as constants
 const ERRORS = {
   ITEM_ALREADY_EXISTS: "ITEM_ALREADY_EXISTS",
   NO_FIELDS_TO_UPDATE: "NO_FIELDS_TO_UPDATE",
-  ITEM_NOT_FOUND: "ITEM_NOT_FOUND",
 } as const;
 
-// Response types for mutation and query handlers
+const SEARCH_LIMIT = 5;
+
 export const createListItem = mutation({
   args: createListItemArgs,
   handler: async (
@@ -25,11 +25,11 @@ export const createListItem = mutation({
   ): Promise<{ success: boolean; error?: string; id?: string }> => {
     const userId = await getUserId(ctx);
 
-    // Check for existing item with same mediaApiId for this user
     const existingItem = await ctx.db
       .query("lists")
-      .withIndex(INDEX_NAMES.LISTS_BY_USER, (q) => q.eq("user", userId))
-      .filter((q) => q.eq(q.field("mediaApiId"), args.mediaApiId))
+      .withIndex(INDEX_NAMES.LISTS_BY_USER_MEDIA, (q) =>
+        q.eq("user", userId).eq("mediaApiId", args.mediaApiId)
+      )
       .first();
 
     if (existingItem) {
@@ -41,75 +41,69 @@ export const createListItem = mutation({
   },
 });
 
-/**
- * Retrieves paginated list items filtered by status or favorite
- * Uses indexes for optimal performance
- */
+/** One page of the current user's list for a tab. */
 export const getList = query({
   args: {
-    filter: v.union(...MEDIA_STATUS_VALUES.map(v.literal)),
+    filter: filterValidator,
     paginationOpts: paginationOptsValidator,
   },
   handler: async (ctx, { filter, paginationOpts }) => {
     const userId = await getUserId(ctx);
+    const lists = ctx.db.query("lists");
 
-    let listsQuery = ctx.db
-      .query("lists")
-      .withIndex(INDEX_NAMES.LISTS_BY_USER, (q) => q.eq("user", userId));
-
-    // Apply status or favorite filter
-    if (filter === MEDIA_STATUSES.FAVORITE) {
-      listsQuery = listsQuery.filter((q) => q.eq(q.field("isFavorite"), true));
-    } else if (filter !== MEDIA_STATUSES.ALL) {
-      listsQuery = listsQuery.filter((q) => q.eq(q.field("status"), filter));
+    if (filter === "all") {
+      return await lists
+        .withIndex(INDEX_NAMES.LISTS_BY_USER, (q) => q.eq("user", userId))
+        .paginate(paginationOpts);
     }
 
-    return await listsQuery.paginate(paginationOpts);
+    if (filter === "favorite") {
+      return await lists
+        .withIndex(INDEX_NAMES.LISTS_BY_USER_FAVORITE, (q) =>
+          q.eq("user", userId).eq("isFavorite", true)
+        )
+        .paginate(paginationOpts);
+    }
+
+    return await lists
+      .withIndex(INDEX_NAMES.LISTS_BY_USER_STATUS, (q) =>
+        q.eq("user", userId).eq("status", filter)
+      )
+      .paginate(paginationOpts);
   },
 });
 
-/**
- * Searches media items by name for the authenticated user
- * Limited to 5 results for performance
- */
+/** Full-text search in the current user's list by name. */
 export const searchMedia = query({
-  args: {
-    value: v.optional(v.string()),
-  },
+  args: { value: v.string() },
   handler: async (ctx, { value }) => {
     const userId = await getUserId(ctx);
+    const searchQuery = value.trim();
 
-    const searchQuery = value?.trim() || "";
+    if (!searchQuery) {
+      return [];
+    }
 
     return await ctx.db
       .query("lists")
       .withSearchIndex(INDEX_NAMES.LISTS_BY_ITEM_NAME, (q) =>
         q.search("name", searchQuery).eq("user", userId)
       )
-      .take(5);
+      .take(SEARCH_LIMIT);
   },
 });
 
-/**
- * Retrieves a single list item by media API ID
- */
-export const getListItem = query({
-  args: { mediaApiId: v.string() },
-  handler: async (ctx, { mediaApiId }) => {
+/** A list item of the current user, or null if it is gone or not theirs. */
+export const getListItemById = query({
+  args: { id: v.id("lists") },
+  handler: async (ctx, { id }) => {
     const userId = await getUserId(ctx);
+    const item = await ctx.db.get(id);
 
-    return await ctx.db
-      .query("lists")
-      .withIndex(INDEX_NAMES.LISTS_BY_USER, (q) => q.eq("user", userId))
-      .filter((q) => q.eq(q.field("mediaApiId"), mediaApiId))
-      .unique();
+    return item?.user === userId ? item : null;
   },
 });
 
-/**
- * Updates a list item with partial data
- * Validates that at least one field is provided
- */
 export const updateListItem = mutation({
   args: {
     id: v.id("lists"),
@@ -121,27 +115,19 @@ export const updateListItem = mutation({
   ): Promise<{ success: boolean; error?: string }> => {
     await getOwnedListItem(ctx, id);
 
-    // Ensure at least one field is provided for update
-    const hasUpdates = Object.values(newData).some(
-      (value) => value !== undefined
-    );
-    if (!hasUpdates) {
-      return { success: false, error: ERRORS.NO_FIELDS_TO_UPDATE };
-    }
-
-    // Filter out undefined values
     const updateData = Object.fromEntries(
       Object.entries(newData).filter(([, value]) => value !== undefined)
     );
+
+    if (Object.keys(updateData).length === 0) {
+      return { success: false, error: ERRORS.NO_FIELDS_TO_UPDATE };
+    }
 
     await ctx.db.patch(id, updateData);
     return { success: true };
   },
 });
 
-/**
- * Deletes a list item by ID
- */
 export const deleteListItem = mutation({
   args: { id: v.id("lists") },
   handler: async (ctx, { id }): Promise<{ success: boolean }> => {
@@ -151,10 +137,7 @@ export const deleteListItem = mutation({
   },
 });
 
-/**
- * Counts list items by status and calculates aggregate statistics
- * Returns counts for each media status plus total "all" count
- */
+/** Number of items in each tab of the current user's list. */
 export const getListModulesCount = query({
   handler: async (ctx) => {
     const userId = await getUserId(ctx);
@@ -164,23 +147,21 @@ export const getListModulesCount = query({
       .withIndex(INDEX_NAMES.LISTS_BY_USER, (q) => q.eq("user", userId))
       .collect();
 
-    const statusCounts = Object.fromEntries(
-      MEDIA_STATUS_VALUES.map((status) => [status, 0])
-    ) as Record<(typeof MEDIA_STATUS_VALUES)[number], number>;
+    const counts = Object.fromEntries(
+      LIST_FILTERS.map((filter) => [filter, 0])
+    ) as Record<ListFilter, number>;
 
     for (const item of allLists) {
       if (item.isFavorite) {
-        statusCounts[MEDIA_STATUSES.FAVORITE] += 1;
+        counts.favorite += 1;
       }
-
-      if (item.status !== MEDIA_STATUSES.ALL) {
-        statusCounts[item.status] += 1;
+      if (item.status !== "all" && item.status !== "favorite") {
+        counts[item.status] += 1;
       }
     }
 
-    // Set total count
-    statusCounts[MEDIA_STATUSES.ALL] = allLists.length;
+    counts.all = allLists.length;
 
-    return statusCounts;
+    return counts;
   },
 });

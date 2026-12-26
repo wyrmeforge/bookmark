@@ -1,6 +1,6 @@
-import type { TMediaStatus } from "@/entities/media/model/convex/constants";
+import type { TMediaFilter } from "@/entities/media/model/convex/constants";
 
-export const getTranslatedMediaUserStatus = (status: TMediaStatus) => {
+export const getTranslatedMediaUserStatus = (status: TMediaFilter) => {
   const statusTranslations = {
     all: "Всі",
     abandoned: "Закинуто",

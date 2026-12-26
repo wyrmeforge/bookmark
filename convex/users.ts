@@ -32,7 +32,6 @@ export const store = mutation(async ({ db, auth }) => {
     name: userName,
     avatar: identity.pictureUrl || identity?.profileUrl,
     nickname: identity.nickname,
-    friends: [],
     tokenIdentifier: identity.tokenIdentifier,
   });
 });

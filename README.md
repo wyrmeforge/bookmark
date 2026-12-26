@@ -35,3 +35,11 @@ The code in `src/` follows Feature-Sliced Design: `app`, `widgets`, `features`, 
 
 - `Ctrl+K`: search your list
 - `Ctrl+D`: add a title
+
+## Pending data migration
+
+The list data model changed: a status is now only `scheduled`, `watching`, `postponed`, `abandoned` or `completed` (`all` and `favorite` are tabs, not statuses), and `episodesCount` is split into `totalEpisodes` and `watchedEpisodes`. The schema still accepts the old shape so it can deploy over existing data.
+
+1. Deploy the functions, then run the migration once per deployment:
+   `npx convex run migrations:normalizeLists` (dev) and `npx convex run migrations:normalizeLists --prod`.
+2. Then remove the legacy fields: `LEGACY_STATUSES` and `episodesCount` in `convex/validators/list_item.ts`, `friends` in `convex/schema.ts`, and `convex/migrations.ts`.

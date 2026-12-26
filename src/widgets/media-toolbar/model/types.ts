@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { TMediaStatus } from "@/entities/media/model/convex/constants";
+import type { TMediaFilter } from "@/entities/media/model/convex/constants";
 
 interface MenuItem {
   color: {
@@ -8,13 +8,13 @@ interface MenuItem {
     text: string;
   };
   icon: ReactNode;
-  key: TMediaStatus;
+  key: TMediaFilter;
   title: string;
   value: number;
 }
 
 export interface UseFiltersReturn {
-  currentFilter: TMediaStatus;
+  currentFilter: TMediaFilter;
   menu: MenuItem[];
-  updateFilter: (newFilter: TMediaStatus) => void;
+  updateFilter: (newFilter: TMediaFilter) => void;
 }

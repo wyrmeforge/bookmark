@@ -25,6 +25,7 @@
       "@features/*": ["src/features/*"],
       "@widgets/*": ["src/widgets/*"],
       "@app/*": ["src/app/*"],
+      "@convex/shared/*": ["convex/shared/*"],
       "@convex/*": ["convex/_generated/*"]
     },
     "target": "ES2017"

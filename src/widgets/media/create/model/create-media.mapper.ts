@@ -6,22 +6,18 @@ export const mapCreateMediaPayload = (
 ): ICreateListItem => {
   const { unity_info: unityInfo } = formData;
 
-  if (!unityInfo) {
-    throw new Error("Missing unity_info in form data");
-  }
-
-  const { id: mediaApiId, name: unityName, image } = unityInfo;
-
   return {
-    mediaApiId: String(mediaApiId),
-    isFavorite: !!formData.isFavorite,
-    name: formData.name ?? unityName,
-    rate: formData.rate,
-    image,
+    mediaApiId: String(unityInfo.id),
+    // the custom name field defaults to "", so fall back to the AniList title
+    name: formData.name?.trim() || unityInfo.name,
+    image: unityInfo.image,
     status: formData.status,
-    episodesCount: formData.episode,
-    website: formData.website,
+    isFavorite: Boolean(formData.isFavorite),
+    rate: formData.rate,
     viewedCount: formData.viewedCount,
-    comment: formData.comment,
+    watchedEpisodes: formData.watchedEpisodes,
+    totalEpisodes: unityInfo.episodes,
+    website: formData.website || undefined,
+    comment: formData.comment || undefined,
   };
 };

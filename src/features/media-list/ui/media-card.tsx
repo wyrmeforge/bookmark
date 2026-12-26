@@ -23,6 +23,8 @@ const MediaCard = ({ mediaData, itemIdx }: MediaCardProps) => {
     isFavorite,
     rate,
     episodesCount,
+    totalEpisodes = episodesCount,
+    watchedEpisodes,
     status,
   } = mediaData;
 
@@ -40,10 +42,11 @@ const MediaCard = ({ mediaData, itemIdx }: MediaCardProps) => {
       <CardHeader className="absolute -top-[2px] z-10 w-full p-0">
         <div className="flex w-full flex-row justify-between pl-2">
           <CardBadges
-            episodesCount={episodesCount}
             isFavorite={isFavorite}
             isHovered={isHovered}
             status={status}
+            totalEpisodes={totalEpisodes}
+            watchedEpisodes={watchedEpisodes}
           />
           <CardMenu
             handleOpen={(isOpen: boolean) => setIsHovered(isOpen)}
@@ -54,12 +57,7 @@ const MediaCard = ({ mediaData, itemIdx }: MediaCardProps) => {
       </CardHeader>
       <CardContent className="relative h-full p-0">
         <MediaPoster alt={name} priority={itemIdx < 3} src={image} />
-        <MediaMeta
-          createdDate={formattedDate}
-          episode={episodesCount}
-          rate={rate}
-          title={name}
-        />
+        <MediaMeta createdDate={formattedDate} rate={rate} title={name} />
       </CardContent>
     </Card>
   );

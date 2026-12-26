@@ -1,72 +1,49 @@
 import { v } from "convex/values";
-import { MEDIA_STATUS_VALUES } from "../shared/enums";
+import { LEGACY_STATUSES, LIST_FILTERS, LIST_STATUSES } from "../shared/enums";
 
-/**
- * Validation constraints for list items
- * Document the expected ranges and limits for validation
- */
-export const CONSTRAINTS = {
-  NAME_MIN_LENGTH: 1,
-  NAME_MAX_LENGTH: 255,
-  RATING_MIN: 0,
-  RATING_MAX: 10,
-  VIEWED_COUNT_MIN: 0,
-  EPISODES_COUNT_MIN: 0,
-  COMMENT_MAX_LENGTH: 1000,
-  MEDIA_API_ID_MIN_LENGTH: 1,
-  MEDIA_API_ID_MAX_LENGTH: 255,
-  URL_MAX_LENGTH: 2048,
-} as const;
-
-// Status validator using const array
 export const statusValidator = v.union(
-  ...MEDIA_STATUS_VALUES.map((status) => v.literal(status))
+  ...LIST_STATUSES.map((status) => v.literal(status))
 );
 
-// Common validators
-const mediaApiIdValidator = v.string();
-const nameValidator = v.string();
-const rateValidator = v.number();
-const viewedCountValidator = v.number();
-const episodesCountValidator = v.number();
-const urlValidator = v.string();
-const commentValidator = v.string();
+export const filterValidator = v.union(
+  ...LIST_FILTERS.map((filter) => v.literal(filter))
+);
 
-// Core list item fields (shared between DB and mutation args)
-export const commonListItemFields = {
-  mediaApiId: mediaApiIdValidator,
-  isFavorite: v.optional(v.boolean()),
-  name: nameValidator,
-  rate: v.optional(rateValidator),
+/** Fields a client sends when it creates a list item. */
+export const createListItemArgs = {
+  mediaApiId: v.string(),
+  name: v.string(),
   image: v.string(),
   status: statusValidator,
-  viewedCount: v.optional(viewedCountValidator),
-  episodesCount: v.optional(episodesCountValidator),
-  website: v.optional(urlValidator),
-  comment: v.optional(commentValidator),
-};
-
-// Full list item schema as stored in database (includes user field)
-export const defaultListItemFields = {
-  ...commonListItemFields,
-  user: v.id("users"),
-};
-
-// Arguments for creating a new list item (excludes user, which is set by mutation)
-export const createListItemArgs = commonListItemFields;
-
-// Arguments for partial updates to list item (all fields optional)
-export const updateListItemArgs = v.object({
   isFavorite: v.optional(v.boolean()),
-  rate: v.optional(rateValidator),
+  rate: v.optional(v.number()),
+  viewedCount: v.optional(v.number()),
+  watchedEpisodes: v.optional(v.number()),
+  totalEpisodes: v.optional(v.number()),
+  website: v.optional(v.string()),
+  comment: v.optional(v.string()),
+};
+
+/** Fields a client may change later; the AniList title itself is fixed. */
+export const updateListItemArgs = v.object({
+  name: v.optional(v.string()),
   status: v.optional(statusValidator),
-  viewedCount: v.optional(viewedCountValidator),
-  episodesCount: v.optional(episodesCountValidator),
-  website: v.optional(urlValidator),
-  comment: v.optional(commentValidator),
+  isFavorite: v.optional(v.boolean()),
+  rate: v.optional(v.number()),
+  viewedCount: v.optional(v.number()),
+  watchedEpisodes: v.optional(v.number()),
+  website: v.optional(v.string()),
+  comment: v.optional(v.string()),
 });
 
-// Type exports for frontend
-export type CreateListItemInput = typeof createListItemArgs;
-export type UpdateListItemInput = typeof updateListItemArgs;
-export type ListItemCommon = typeof commonListItemFields;
+/** The stored document. Legacy fields stay until migrations:normalizeLists has run. */
+export const listItemFields = {
+  ...createListItemArgs,
+  user: v.id("users"),
+  status: v.union(
+    statusValidator,
+    ...LEGACY_STATUSES.map((status) => v.literal(status))
+  ),
+  /** @deprecated replaced by totalEpisodes and watchedEpisodes */
+  episodesCount: v.optional(v.number()),
+};

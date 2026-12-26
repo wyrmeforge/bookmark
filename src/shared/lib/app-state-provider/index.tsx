@@ -4,7 +4,7 @@ import type { PropsWithChildren } from "react";
 import { createContext, useContext, useReducer } from "react";
 import type {
   IListItem,
-  TMediaStatus,
+  TMediaFilter,
 } from "@/entities/media/model/convex/constants";
 import type { IAppStateContextProps } from "./types";
 import { appStateReducer, initialState } from "./utils";
@@ -18,7 +18,7 @@ const AppStateProvider = ({ children }: PropsWithChildren) => {
 
   const contextValue: IAppStateContextProps = {
     ...state,
-    updateFilter: (filter: TMediaStatus) =>
+    updateFilter: (filter: TMediaFilter) =>
       dispatch({ type: "UPDATE_FILTER", payload: filter }),
     updateList: (list: IListItem[] | null) =>
       dispatch({ type: "UPDATE_LIST", payload: list }),

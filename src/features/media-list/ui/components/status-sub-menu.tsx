@@ -1,10 +1,9 @@
 import { FilterIcon } from "lucide-react";
-import { useMemo } from "react";
 import type {
+  IListItem,
   TMediaId,
-  TMediaStatus,
 } from "@/entities/media/model/convex/constants";
-import { MEDIA_STATUS_FILTERS } from "@/shared/config/media-filters";
+import { MEDIA_STATUS_OPTIONS } from "@/shared/config/media-filters";
 import { cn } from "@/shared/lib/utils";
 import {
   DropdownMenuItem,
@@ -16,20 +15,12 @@ import {
 import { useMediaActions } from "../../model/use-media-actions";
 
 interface IStatusSubMenuProps {
-  currentStatus: TMediaStatus;
+  currentStatus: IListItem["status"];
   mediaItemId: TMediaId;
 }
 
 const StatusSubMenu = ({ mediaItemId, currentStatus }: IStatusSubMenuProps) => {
   const { changeStatus } = useMediaActions({ mediaItemId });
-
-  const mediaStatusFilter = useMemo(
-    () =>
-      MEDIA_STATUS_FILTERS.filter(
-        ({ key }) => key !== "all" && key !== "favorite"
-      ),
-    []
-  );
 
   return (
     <DropdownMenuSub>
@@ -39,7 +30,7 @@ const StatusSubMenu = ({ mediaItemId, currentStatus }: IStatusSubMenuProps) => {
       </DropdownMenuSubTrigger>
       <DropdownMenuPortal>
         <DropdownMenuSubContent className="px-2">
-          {mediaStatusFilter.map(({ label, key, icon: Icon }) => (
+          {MEDIA_STATUS_OPTIONS.map(({ label, key, icon: Icon }) => (
             <DropdownMenuItem
               className={cn("flex gap-3 hover:cursor-pointer", {
                 "bg-gray-700": key === currentStatus,

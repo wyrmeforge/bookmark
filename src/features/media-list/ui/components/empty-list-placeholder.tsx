@@ -1,13 +1,14 @@
 import { PlusCircleIcon } from "lucide-react";
 import Image from "next/image";
-import type { TMediaStatus } from "@/entities/media/model/convex/constants";
+import type { TMediaFilter } from "@/entities/media/model/convex/constants";
+import { isListStatus } from "@/entities/media/model/convex/constants";
 import { MEDIA_STATUS_FILTERS } from "@/shared/config/media-filters";
 import { Button } from "@/shared/ui/button";
 import { CreateMedia } from "@/widgets/media/create/create-media";
 import placeholder from "../../../../../public/empty-placcecholder.png";
 
 interface EmptyListPlaceholderProps {
-  currentFilter: TMediaStatus;
+  currentFilter: TMediaFilter;
 }
 
 const EmptyListPlaceholder = ({ currentFilter }: EmptyListPlaceholderProps) => {
@@ -35,7 +36,9 @@ const EmptyListPlaceholder = ({ currentFilter }: EmptyListPlaceholderProps) => {
               Додати до списку «{label}»
             </Button>
           }
-          initialStatus={currentFilter}
+          initialStatus={
+            isListStatus(currentFilter) ? currentFilter : undefined
+          }
         />
       </div>
     </div>

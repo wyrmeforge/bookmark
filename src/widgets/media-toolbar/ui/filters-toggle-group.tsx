@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { TMediaStatus } from "@/entities/media/model/convex/constants";
+import type { TMediaFilter } from "@/entities/media/model/convex/constants";
 import { StorageKeys } from "@/shared/enums/storage";
 import { useMobile } from "@/shared/lib/hooks/use-mobile";
 import { cn } from "@/shared/lib/utils";
@@ -25,7 +25,7 @@ const FiltersToggleGroup = () => {
   };
 
   // Radix ToggleGroup passes "" when the active item is clicked again
-  const handleChange = (value: TMediaStatus | "") => {
+  const handleChange = (value: TMediaFilter | "") => {
     if (!value) {
       return;
     }

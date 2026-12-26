@@ -3,7 +3,6 @@ import type { IListItem } from "../model/convex/constants";
 
 interface MediaMetaProps {
   createdDate: string;
-  episode?: number;
   rate: IListItem["rate"];
   title: IListItem["name"];
 }

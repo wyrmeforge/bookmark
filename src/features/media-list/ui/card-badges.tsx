@@ -5,13 +5,15 @@ import { useAppState } from "@/shared/lib/app-state-provider";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 
-export type CardBadgesProps = Pick<
-  IListItem,
-  "episodesCount" | "isFavorite" | "status"
-> & { isHovered: boolean };
+export type CardBadgesProps = Pick<IListItem, "isFavorite" | "status"> & {
+  isHovered: boolean;
+  totalEpisodes?: number;
+  watchedEpisodes?: number;
+};
 
 const CardBadges = ({
-  episodesCount: episodeCount,
+  totalEpisodes,
+  watchedEpisodes,
   isFavorite,
   status,
   isHovered,
@@ -36,10 +38,14 @@ const CardBadges = ({
     },
     {
       key: "episodes",
-      isVisible: !!episodeCount,
+      isVisible: !!totalEpisodes,
       value: (
         <div className="flex w-12 flex-col items-center text-xs">
-          <span>{episodeCount}</span>
+          <span>
+            {watchedEpisodes
+              ? `${watchedEpisodes}/${totalEpisodes}`
+              : totalEpisodes}
+          </span>
           <span>серій</span>
         </div>
       ),
