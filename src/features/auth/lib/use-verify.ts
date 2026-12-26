@@ -1,4 +1,5 @@
-import { useSignUp } from "@clerk/nextjs";
+// Core 2 custom-flow API; Clerk 7 keeps it under /legacy
+import { useSignUp } from "@clerk/nextjs/legacy";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Routes } from "@/shared/enums/routes";
