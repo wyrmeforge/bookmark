@@ -37,3 +37,6 @@ next-env.d.ts
 node_modules/
 
 .env.local
+
+# clerk configuration (can include secrets)
+/.clerk/
