@@ -1,10 +1,12 @@
 import { z as u } from "zod";
-import { passwordField } from "../../lib/validators";
+import { requiredField } from "../../lib/validators";
 import { SignInFormFields } from "../types/sign-in";
 
 export const SignInFormSchema = u.object({
-  [SignInFormFields.Email]: u.string(),
-  [SignInFormFields.Password]: passwordField,
+  // email or username
+  [SignInFormFields.Email]: requiredField,
+  // existing passwords may predate the sign-up rules
+  [SignInFormFields.Password]: requiredField,
   [SignInFormFields.Remember]: u.boolean().optional(),
 });
 

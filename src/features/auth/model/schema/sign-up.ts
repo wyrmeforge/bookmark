@@ -16,7 +16,7 @@ export const SignUpFormSchema = u
       data[SignUpFormFields.ConfirmPassword],
     {
       path: [SignUpFormFields.ConfirmPassword],
-      message: "Паролі не співпадають",
+      error: "Паролі не співпадають",
     }
   );
 

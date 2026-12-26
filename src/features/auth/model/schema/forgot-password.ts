@@ -1,16 +1,26 @@
 import { z as u } from "zod";
-import { emailField, passwordField } from "../../lib/validators";
+import { emailField, passwordField, requiredField } from "../../lib/validators";
 import { ForgotPasswordFormFields } from "../types/forgot-password";
 
+// Both steps share one form, so both schemas cover every field and each
+// step validates only its own.
+const allFields = {
+  [ForgotPasswordFormFields.Email]: u.string(),
+  [ForgotPasswordFormFields.Password]: u.string(),
+  [ForgotPasswordFormFields.ConfirmPassword]: u.string(),
+  [ForgotPasswordFormFields.VerificationCode]: u.string(),
+};
+
 export const ForgotPasswordStep1Schema = u.object({
+  ...allFields,
   [ForgotPasswordFormFields.Email]: emailField,
 });
 
 export const ForgotPasswordStep2Schema = u
   .object({
+    ...allFields,
     [ForgotPasswordFormFields.Password]: passwordField,
-    [ForgotPasswordFormFields.ConfirmPassword]: u.string(),
-    [ForgotPasswordFormFields.VerificationCode]: u.string(),
+    [ForgotPasswordFormFields.VerificationCode]: requiredField,
   })
   .refine(
     (data) =>
@@ -18,11 +28,10 @@ export const ForgotPasswordStep2Schema = u
       data[ForgotPasswordFormFields.ConfirmPassword],
     {
       path: [ForgotPasswordFormFields.ConfirmPassword],
-      message: "Паролі не співпадають",
+      error: "Паролі не співпадають",
     }
   );
 
 export type ForgotPasswordFormValues = u.infer<
-  typeof ForgotPasswordStep1Schema
-> &
-  u.infer<typeof ForgotPasswordStep2Schema>;
+  typeof ForgotPasswordStep2Schema
+>;
