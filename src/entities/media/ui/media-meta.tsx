@@ -1,5 +1,5 @@
 import { CardDescription, CardTitle } from "@/shared/ui/card";
-import type { IListItem } from "../model/convex/constants";
+import type { IListItem } from "../model/types";
 
 interface MediaMetaProps {
   createdDate: string;

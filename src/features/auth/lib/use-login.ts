@@ -4,7 +4,7 @@ import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 import { useSignIn } from "@clerk/nextjs/legacy";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import { SIGN_IN_ERROR_MESSAGES } from "../config/sign-in";
 import type { SignInFormValues } from "../model/schema/sign-in";
 import type { UseLoginReturn } from "../model/types/sign-in";

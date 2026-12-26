@@ -1,5 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 
 const isProtectedRoute = createRouteMatcher(["/home(.*)"]);
 

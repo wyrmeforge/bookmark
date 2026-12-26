@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import { Button } from "@/shared/ui/button";
 import { FormInput } from "@/shared/ui/form-input";
 import { useRegistration } from "../../lib/use-registration";

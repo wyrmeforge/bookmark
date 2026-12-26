@@ -2,7 +2,7 @@
 import { useSignUp } from "@clerk/nextjs/legacy";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import type { SignUpFormValues } from "../model/schema/sign-up";
 import type { ISignUpStepProps, UseVerifyReturn } from "../model/types/sign-up";
 import { SignUpFlowSteps } from "../model/types/sign-up";

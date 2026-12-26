@@ -1,20 +1,20 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HeartIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { MEDIA_STATUS_OPTIONS } from "@/shared/config/media-filters";
+import { MEDIA_STATUS_OPTIONS } from "@/entities/media";
 import { DialogContent } from "@/shared/ui/dialog";
 import { Form } from "@/shared/ui/form";
 import { FormCheckbox } from "@/shared/ui/form-checkbox";
 import { FormInput } from "@/shared/ui/form-input";
 import { FormSelect } from "@/shared/ui/form-select";
 import { FormTextarea } from "@/shared/ui/form-textarea";
-import type { TMediaModifyFormValues } from "../model/helpers";
-import { formDefaultValues, ModifyFormSchema } from "../model/helpers";
-import { useAutoFillCounts } from "../model/hooks/use-autofill-counts";
-import { FormFooter } from "./components/form-footer";
-import { MediaModifyFormHeader } from "./components/form-header";
-import { FormSearch } from "./components/form-search";
-import { FormStatsSection } from "./components/form-stats-section";
+import type { TMediaModifyFormValues } from "../model/schema";
+import { formDefaultValues, ModifyFormSchema } from "../model/schema";
+import { useAutoFillCounts } from "../model/use-autofill-counts";
+import { FormFooter } from "./form-footer";
+import { MediaModifyFormHeader } from "./form-header";
+import { FormSearch } from "./form-search";
+import { FormStatsSection } from "./form-stats-section";
 
 const STATUS_SELECT_ITEMS = MEDIA_STATUS_OPTIONS.map(({ key, label }) => ({
   value: key,
@@ -29,7 +29,7 @@ interface IMediaModifyFormProps {
 
 /**
  * The create/edit form inside a dialog. It keeps no state across openings:
- * the dialog remounts it (see mediaDialog.session in app state).
+ * the dialog remounts it (see the session in model/media-dialog).
  */
 export const MediaModifyForm = ({
   onSubmit,

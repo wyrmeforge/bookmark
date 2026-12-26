@@ -1,5 +1,5 @@
 import { AuthenticateWithRedirectCallback } from "@clerk/nextjs";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import { Loader } from "@/shared/ui/loader";
 
 /** Where Google OAuth returns to; Clerk finishes sign-in or sign-up here. */

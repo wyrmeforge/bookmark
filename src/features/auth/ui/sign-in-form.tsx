@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import { Button } from "@/shared/ui/button";
 import { Form } from "@/shared/ui/form";
 import { FormCheckbox } from "@/shared/ui/form-checkbox";

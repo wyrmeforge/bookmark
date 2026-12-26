@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/shared/config/site";
-import { Routes } from "@/shared/enums/routes";
+import { Routes, SITE_URL } from "@/shared/config";
 
 // Only the public pages; everything else needs a signed-in user.
 export default function sitemap(): MetadataRoute.Sitemap {

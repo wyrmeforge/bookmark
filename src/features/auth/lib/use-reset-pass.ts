@@ -4,7 +4,7 @@ import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 import { useSignIn } from "@clerk/nextjs/legacy";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import type { ForgotPasswordFormValues } from "../model/schema/forgot-password";
 import type {
   UseResetPassProps,

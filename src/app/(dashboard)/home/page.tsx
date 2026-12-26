@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { MediaList } from "@/features/media-list/ui/media-list";
-import { MediaToolbar } from "@/widgets/media-toolbar/ui/media-toolbar";
+import { MediaList, MediaToolbar } from "@/widgets/media-list";
 
 export const metadata: Metadata = {
   title: "Головна | YOOKOSO",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ForgotPasswordForm } from "@/features/auth/ui/forgot-password-form";
+import { ForgotPasswordForm } from "@/features/auth";
 
 export const metadata: Metadata = {
   title: "Відновлення паролю | YOOKOSO",

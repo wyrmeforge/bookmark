@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Routes } from "@/shared/enums/routes";
+import type { Routes } from "@/shared/config";
 import { CardHeader, CardTitle } from "@/shared/ui/card";
 
 interface IFormHeaderProps {

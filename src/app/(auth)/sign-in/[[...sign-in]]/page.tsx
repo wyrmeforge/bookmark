@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SignInForm } from "@/features/auth/ui/sign-in-form";
+import { SignInForm } from "@/features/auth";
 
 export const metadata: Metadata = {
   title: "Вхід | YOOKOSO",

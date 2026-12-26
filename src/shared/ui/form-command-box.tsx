@@ -27,7 +27,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
 type ListItem = {
-  id: string;
+  id: string | number;
   name: string;
   image: string;
 };
@@ -35,6 +35,7 @@ type ListItem = {
 export interface IFormCommandBoxProps<T extends FieldValues> {
   name: FieldPath<T>;
   items?: ListItem[];
+  label: string;
   onSearchChange?: (val: string) => void;
   placeholder: string;
   isLoading: boolean;
@@ -43,6 +44,7 @@ export interface IFormCommandBoxProps<T extends FieldValues> {
 const FormCommandBox = <T extends FieldValues>({
   name,
   items,
+  label,
   onSearchChange,
   placeholder,
   isLoading,
@@ -80,7 +82,7 @@ const FormCommandBox = <T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className="z-40 flex flex-col">
-          <FormLabel>Аніме</FormLabel>
+          <FormLabel>{label}</FormLabel>
           <Popover onOpenChange={setOpen} open={open}>
             <PopoverTrigger asChild>
               <Button
@@ -147,7 +149,7 @@ const FormCommandBox = <T extends FieldValues>({
                           <>
                             <Check
                               className={clsx("opacity-0", {
-                                "opacity-100": item.id == field.value?.id,
+                                "opacity-100": item.id === field.value?.id,
                               })}
                               size={20}
                             />

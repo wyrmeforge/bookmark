@@ -3,7 +3,7 @@
 import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
 import { useSignUp } from "@clerk/nextjs/legacy";
 import { toast } from "sonner";
-import { Routes } from "@/shared/enums/routes";
+import { Routes } from "@/shared/config";
 import { SIGN_UP_ERROR_MESSAGES } from "../config/sign-up";
 import type { SignUpFormValues } from "../model/schema/sign-up";
 import type {

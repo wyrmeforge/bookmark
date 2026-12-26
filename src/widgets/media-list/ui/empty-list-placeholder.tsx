@@ -1,0 +1,42 @@
+import { PlusCircleIcon } from "lucide-react";
+import Image from "next/image";
+import type { TMediaFilter } from "@/entities/media";
+import { getFilterLabel, isListStatus } from "@/entities/media";
+import { openCreateMedia } from "@/features/media-modify";
+import { Button } from "@/shared/ui/button";
+import placeholder from "../../../../public/empty-placcecholder.png";
+
+interface EmptyListPlaceholderProps {
+  currentFilter: TMediaFilter;
+}
+
+const EmptyListPlaceholder = ({ currentFilter }: EmptyListPlaceholderProps) => {
+  const initialStatus = isListStatus(currentFilter) ? currentFilter : undefined;
+
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-6">
+      <Image
+        alt="Empty Placeholder"
+        className="object-contain opacity-60 drop-shadow-[0_10px_25px_rgba(255,255,255,0.5)]"
+        fill
+        src={placeholder}
+        style={{ maxHeight: "calc(100dvh - 94px)" }}
+      />
+      <div className="relative z-10 flex flex-col items-center gap-4 rounded-2xl border border-white/20 bg-black/40 px-8 py-6 text-center shadow-lg backdrop-blur-xs">
+        <h2 className="bg-linear-to-r from-white to-orange-400 bg-clip-text text-4xl font-extrabold text-transparent drop-shadow-md">
+          Тут поки що порожньо...
+        </h2>
+        <Button
+          aria-label="Додати нове аніме"
+          onClick={() => openCreateMedia(initialStatus)}
+          variant="outline"
+        >
+          <PlusCircleIcon className="h-6 w-6 animate-pulse" />
+          Додати до списку «{getFilterLabel(currentFilter)}»
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export { EmptyListPlaceholder };

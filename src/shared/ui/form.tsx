@@ -139,12 +139,33 @@ const FormDescription = React.forwardRef<
 });
 FormDescription.displayName = "FormDescription";
 
+/** The field's own message, or the first message of a nested field (e.g. an object field). */
+const getErrorMessage = (error: unknown): string | undefined => {
+  if (!error || typeof error !== "object") {
+    return;
+  }
+  const { message } = error as { message?: unknown };
+  if (typeof message === "string" && message) {
+    return message;
+  }
+  for (const [key, value] of Object.entries(error)) {
+    if (key === "ref" || key === "type") {
+      continue;
+    }
+    const nested = getErrorMessage(value);
+    if (nested) {
+      return nested;
+    }
+  }
+  return;
+};
+
 const FormMessage = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error?.message) : children;
+  const body = error ? getErrorMessage(error) : children;
 
   if (!body) {
     return null;
