@@ -16,7 +16,6 @@ export const mapListItemToFormValues = (
   rate: item.rate,
   viewedCount: item.viewedCount,
   watchedEpisodes: item.watchedEpisodes,
-  website: item.website ?? "",
   comment: item.comment ?? "",
 });
 
@@ -29,6 +28,5 @@ export const mapEditMediaPayload = (
   rate: formData.rate,
   viewedCount: formData.viewedCount,
   watchedEpisodes: formData.watchedEpisodes,
-  website: formData.website,
   comment: formData.comment,
 });

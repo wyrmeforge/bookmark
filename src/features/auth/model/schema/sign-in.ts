@@ -1,5 +1,5 @@
 import { z as u } from "zod";
-import { requiredField } from "../../lib/validators";
+import { requiredField } from "@/shared/lib/validators";
 import { SignInFormFields } from "../types/sign-in";
 
 export const SignInFormSchema = u.object({

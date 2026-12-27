@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { CREATE_SHORTCUT_LABEL } from "@/features/media-modify";
 import { Button } from "@/shared/ui/button";
 import {
   Command,
@@ -96,7 +97,7 @@ export const MediaSearch = () => {
                   onSelect={openCreateFromSearch}
                 >
                   <div>Додати аніме</div>
-                  <CommandShortcut>Ctrl+D</CommandShortcut>
+                  <CommandShortcut>{CREATE_SHORTCUT_LABEL}</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
             )}

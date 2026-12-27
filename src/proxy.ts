@@ -1,7 +1,12 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { Routes } from "@/shared/config";
 
-const isProtectedRoute = createRouteMatcher(["/home(.*)"]);
+const isProtectedRoute = createRouteMatcher([
+  "/anime(.*)",
+  "/home(.*)",
+  "/lists(.*)",
+  "/profile(.*)",
+]);
 
 export default clerkMiddleware(
   async (auth, req) => {

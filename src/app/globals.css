@@ -7,7 +7,79 @@
   margin-inline: auto;
 }
 
+/*
+  The list's own scrollbar: a slim pill on a faint rail, in quiet greys;
+  it fattens and brightens a little while the pointer is over it.
+*/
+@utility scrollbar-fancy {
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-block: 8px;
+    background: linear-gradient(
+      to right,
+      transparent 5.5px,
+      rgb(255 255 255 / 0.06) 5.5px,
+      rgb(255 255 255 / 0.06) 6.5px,
+      transparent 6.5px
+    );
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.18) padding-box;
+    border: 4px solid transparent;
+    border-radius: 9999px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.32) padding-box;
+    border-width: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb:active {
+    background: rgb(255 255 255 / 0.45) padding-box;
+    border-width: 2px;
+  }
+
+  /* Firefox has no scrollbar pseudo-elements: a thin grey bar instead. */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+    scrollbar-width: thin;
+  }
+}
+
 @theme {
+  /* A list tab's count changed: the difference floats up, the icon bumps. */
+  --animate-count-pop: count-pop 1.2s ease-out forwards;
+  --animate-tab-bump: tab-bump 0.5s ease-out;
+
+  @keyframes count-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    20% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes tab-bump {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.35);
+    }
+  }
+
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -39,7 +111,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --grid-template-columns-container: repeat(auto-fill, minmax(300px, 1fr));
+  --grid-template-columns-container: repeat(auto-fill, 300px);
 }
 
 /*

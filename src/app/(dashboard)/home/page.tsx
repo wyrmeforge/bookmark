@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MediaList, MediaToolbar } from "@/widgets/media-list";
+import { ScrollToTop } from "@/shared/ui/scroll-to-top";
+import { HomeFeed } from "@/widgets/home-feed";
 
 export const metadata: Metadata = {
   title: "Головна | YOOKOSO",
@@ -7,9 +8,9 @@ export const metadata: Metadata = {
 };
 
 const HomePage = () => (
-  <div className="mx-auto flex h-full w-full flex-col">
-    <MediaToolbar />
-    <MediaList />
+  <div className="scrollbar-fancy min-h-0 flex-1 overflow-y-auto pt-4 pb-24 md:pb-6">
+    <HomeFeed />
+    <ScrollToTop />
   </div>
 );
 

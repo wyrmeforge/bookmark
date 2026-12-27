@@ -1,5 +1,5 @@
 import { z as u } from "zod";
-import { emailField, passwordField } from "../../lib/validators";
+import { emailField, passwordField } from "@/shared/lib/validators";
 import { SignUpFormFields } from "../types/sign-up";
 
 export const SignUpFormSchema = u

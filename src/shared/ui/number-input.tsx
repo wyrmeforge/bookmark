@@ -1,7 +1,6 @@
-import { CircleMinusIcon, CirclePlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon } from "lucide-react";
 import { useCallback } from "react";
-import { Button } from "./button";
-import { Input } from "./input";
+import { cn } from "@/shared/lib/utils";
 
 type NumberInputProps = {
   value: number;
@@ -15,6 +14,10 @@ type NumberInputProps = {
   disabled?: boolean;
 };
 
+const stepButtonClass =
+  "text-muted-foreground hover:bg-muted hover:text-foreground flex h-full w-10 shrink-0 items-center justify-center transition-colors disabled:pointer-events-none disabled:opacity-40";
+
+/** [−] value / max [+] in one bordered row; the value can be typed too. */
 export function NumberInput({
   value,
   onChange,
@@ -22,6 +25,7 @@ export function NumberInput({
   hideMaxValue,
   max = Number.POSITIVE_INFINITY,
   step = 1,
+  label,
   placeholder = "-",
   disabled,
 }: NumberInputProps) {
@@ -33,48 +37,58 @@ export function NumberInput({
     [value, onChange, min, max]
   );
 
+  const showMax = !hideMaxValue && Number.isFinite(max);
+
   return (
-    <div className="flex items-center gap-1">
-      <Input
-        className="h-12 rounded-3xl text-center"
-        disabled={disabled}
-        endAdornment={
-          <div>
-            <Button
-              className="m-0 h-10 w-10 rounded-full bg-transparent p-0 [&_svg]:size-6"
-              disabled={value === max}
-              onClick={() => changeValue(step)}
-              size="icon"
-              type="button"
-              variant="secondary"
-            >
-              <CirclePlusIcon />
-            </Button>
-          </div>
-        }
-        hideMaxValue={hideMaxValue}
-        inputMode="numeric"
-        max={max}
-        onChange={(e) => {
-          const num = Number(e.target.value);
-          if (!isNaN(num)) onChange(num);
-        }}
-        placeholder={placeholder}
-        startAdornment={
-          <Button
-            className="m-0 h-10 w-10 rounded-full bg-transparent p-0 [&_svg]:size-6"
-            disabled={value === min}
-            onClick={() => changeValue(-step)}
-            size="icon"
-            type="button"
-            variant="secondary"
+    <div
+      className={cn(
+        "border-input bg-background focus-within:ring-ring flex h-10 w-full items-stretch overflow-hidden rounded-md border focus-within:ring-1",
+        { "opacity-50": disabled }
+      )}
+    >
+      <button
+        aria-label="Менше"
+        className={stepButtonClass}
+        disabled={disabled || value <= min}
+        onClick={() => changeValue(-step)}
+        type="button"
+      >
+        <MinusIcon size={16} />
+      </button>
+      <div className="flex min-w-0 flex-1 items-center justify-center gap-1 text-sm">
+        <input
+          aria-label={label}
+          className="w-full min-w-0 bg-transparent text-center tabular-nums outline-hidden disabled:cursor-not-allowed"
+          disabled={disabled}
+          inputMode="numeric"
+          onChange={(e) => {
+            const num = Number(e.target.value);
+            if (!Number.isNaN(num)) onChange(num);
+          }}
+          onFocus={(e) => e.target.select()}
+          placeholder={placeholder}
+          style={showMax ? { width: `${String(max).length + 1}ch` } : undefined}
+          type="text"
+          value={value}
+        />
+        {showMax && (
+          <span
+            aria-hidden="true"
+            className="text-muted-foreground shrink-0 tabular-nums"
           >
-            <CircleMinusIcon />
-          </Button>
-        }
-        type="text"
-        value={value}
-      />
+            / {max}
+          </span>
+        )}
+      </div>
+      <button
+        aria-label="Більше"
+        className={stepButtonClass}
+        disabled={disabled || value >= max}
+        onClick={() => changeValue(step)}
+        type="button"
+      >
+        <PlusIcon size={16} />
+      </button>
     </div>
   );
 }

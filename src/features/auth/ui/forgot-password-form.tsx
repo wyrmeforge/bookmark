@@ -9,6 +9,7 @@ import { Button } from "@/shared/ui/button";
 import { CardHeader, CardTitle } from "@/shared/ui/card";
 import { Form } from "@/shared/ui/form";
 import { FormInput } from "@/shared/ui/form-input";
+import { PasswordInput } from "@/shared/ui/password-input";
 import { useResetPass } from "../lib/use-reset-pass";
 import type { ForgotPasswordFormValues } from "../model/schema/forgot-password";
 import {
@@ -16,7 +17,6 @@ import {
   ForgotPasswordStep2Schema,
 } from "../model/schema/forgot-password";
 import { ForgotPasswordFormFields } from "../model/types/forgot-password";
-import { PasswordInput } from "./components/password-input";
 
 const ForgotPasswordForm = () => {
   const router = useRouter();

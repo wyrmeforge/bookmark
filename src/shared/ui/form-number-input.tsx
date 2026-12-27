@@ -41,6 +41,7 @@ export function FormStepperInput<T extends FieldValues>({
   tooltipDescription,
   min,
   max,
+  "aria-label": ariaLabel,
 }: IFormStepperInputProps<T>) {
   const {
     control,
@@ -91,6 +92,7 @@ export function FormStepperInput<T extends FieldValues>({
               <NumberInput
                 disabled={disabled}
                 hideMaxValue={hideMaxValue}
+                label={ariaLabel ?? label}
                 max={max}
                 min={min}
                 onChange={(v) => field.onChange(clampValue(v))}

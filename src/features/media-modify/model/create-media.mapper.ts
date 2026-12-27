@@ -17,7 +17,6 @@ export const mapCreateMediaPayload = (
     viewedCount: formData.viewedCount,
     watchedEpisodes: formData.watchedEpisodes,
     totalEpisodes: unityInfo.episodes,
-    website: formData.website || undefined,
     comment: formData.comment || undefined,
   };
 };

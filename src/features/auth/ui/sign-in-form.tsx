@@ -8,13 +8,13 @@ import { Button } from "@/shared/ui/button";
 import { Form } from "@/shared/ui/form";
 import { FormCheckbox } from "@/shared/ui/form-checkbox";
 import { FormInput } from "@/shared/ui/form-input";
+import { PasswordInput } from "@/shared/ui/password-input";
 import { useLogin } from "../lib/use-login";
 import type { SignInFormValues } from "../model/schema/sign-in";
 import { SignInFormSchema } from "../model/schema/sign-in";
 import { SignInFormFields } from "../model/types/sign-in";
 import { FormFooter } from "./components/form-footer";
 import { FormHeader } from "./components/form-header";
-import { PasswordInput } from "./components/password-input";
 
 const SignInForm = () => {
   const { loginWithCredentials, loginWithGoogle } = useLogin();

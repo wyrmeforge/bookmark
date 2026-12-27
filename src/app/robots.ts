@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/home", "/sso-callback"],
+      disallow: ["/home", "/lists", "/sso-callback"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

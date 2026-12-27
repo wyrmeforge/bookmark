@@ -11,7 +11,6 @@ export const ModifyFormSchema = u.object({
   }),
   name: u.string().optional(),
   viewedCount: u.number().optional(),
-  website: u.string().optional(),
   rate: u.number().optional(),
   status: u.enum(LIST_STATUSES),
   isFavorite: u.boolean().optional(),
@@ -35,6 +34,5 @@ export const formDefaultValues = {
   status: "scheduled",
   isFavorite: false,
   watchedEpisodes: undefined,
-  website: "",
   comment: "",
 } as const satisfies TMediaModifyFormValues;

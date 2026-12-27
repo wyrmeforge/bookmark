@@ -4,13 +4,13 @@ import { useFormContext } from "react-hook-form";
 import { Routes } from "@/shared/config";
 import { Button } from "@/shared/ui/button";
 import { FormInput } from "@/shared/ui/form-input";
+import { PasswordInput } from "@/shared/ui/password-input";
 import { useRegistration } from "../../lib/use-registration";
 import type { SignUpFormValues } from "../../model/schema/sign-up";
 import type { ISignUpStepProps } from "../../model/types/sign-up";
 import { SignUpFormFields } from "../../model/types/sign-up";
 import { FormFooter } from "../components/form-footer";
 import { FormHeader } from "../components/form-header";
-import { PasswordInput } from "../components/password-input";
 
 const RegistrationStep = ({ setFlowStep }: ISignUpStepProps) => {
   const { handleSubmit } = useFormContext<SignUpFormValues>();

@@ -8,7 +8,10 @@
  * @module
  */
 
+import type * as anilist from "../anilist.js";
+import type * as groups from "../groups.js";
 import type * as helpers from "../helpers.js";
+import type * as list_transfer from "../list_transfer.js";
 import type * as lists from "../lists.js";
 import type * as shared_enums from "../shared/enums.js";
 import type * as users from "../users.js";
@@ -21,7 +24,10 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  anilist: typeof anilist;
+  groups: typeof groups;
   helpers: typeof helpers;
+  list_transfer: typeof list_transfer;
   lists: typeof lists;
   "shared/enums": typeof shared_enums;
   users: typeof users;

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // AVIF where the browser takes it, WebP otherwise: much lighter posters
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

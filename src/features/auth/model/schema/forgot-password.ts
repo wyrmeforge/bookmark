@@ -1,5 +1,9 @@
 import { z as u } from "zod";
-import { emailField, passwordField, requiredField } from "../../lib/validators";
+import {
+  emailField,
+  passwordField,
+  requiredField,
+} from "@/shared/lib/validators";
 import { ForgotPasswordFormFields } from "../types/forgot-password";
 
 // Both steps share one form, so both schemas cover every field and each

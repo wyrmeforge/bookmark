@@ -2,9 +2,15 @@ export {
   closeMediaDialog,
   openCreateMedia,
   openEditMedia,
-  toggleCreateMedia,
+  type TPickedMedia,
   useMediaDialog,
 } from "./model/media-dialog";
-export { useCreateShortcut } from "./model/use-create-shortcut";
-export { CreateMediaDialog } from "./ui/create-media-dialog";
-export { EditMediaDialog } from "./ui/edit-media-dialog";
+export {
+  CREATE_SHORTCUT_LABEL,
+  useCreateShortcut,
+} from "./model/use-create-shortcut";
+export {
+  type UseMediaActionsReturn,
+  useMediaActions,
+} from "./model/use-media-actions";
+export { MediaDialogs } from "./ui/media-dialogs";

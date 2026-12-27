@@ -24,7 +24,11 @@ export const useInfiniteScroll = (
           onLoadMore();
         }
       },
-      { rootMargin: "100px" }
+      {
+        // The list scrolls inside its own box, not the window.
+        root: ref.current.closest("[data-scroll-root]"),
+        rootMargin: "100px",
+      }
     );
 
     const el = ref.current;

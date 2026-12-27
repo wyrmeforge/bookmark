@@ -13,7 +13,25 @@ export const SEARCH_MEDIA_QUERY = `
           extraLarge
         }
         genres
+        format
+        season
         seasonYear
+        startDate {
+          year
+        }
+        relations {
+          edges {
+            relationType(version: 2)
+            node {
+              id
+              type
+              title {
+                english
+                native
+              }
+            }
+          }
+        }
       }
     }
   }

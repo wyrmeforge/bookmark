@@ -1,30 +1,20 @@
 import type { ReactNode } from "react";
-import type { TMediaFilter, TMediaId, TMediaStatus } from "@/entities/media";
+import type { IMediaStatusFilterItem, TMediaFilter } from "@/entities/media";
 
-export interface UseMediaActionsProps {
-  isFavorite?: boolean;
-  mediaItemId: TMediaId;
-}
-
-export interface UseMediaActionsReturn {
-  changeStatus: (newStatus: TMediaStatus) => Promise<void>;
-  toggleFavorite: () => Promise<void>;
-}
-
-interface FilterMenuItem {
-  color: {
-    bg: string;
-    border: string;
-    text: string;
-  };
+export interface FilterMenuItem {
+  color: IMediaStatusFilterItem["color"];
   icon: ReactNode;
   key: TMediaFilter;
+  /** Posters of the last titles added to the tab, newest first. */
+  previews: string[];
   title: string;
   value: number;
 }
 
 export interface UseFiltersReturn {
   currentFilter: TMediaFilter;
+  /** False until the counts arrive, so the first numbers don't animate. */
+  isCountLoaded: boolean;
   menu: FilterMenuItem[];
   updateFilter: (newFilter: TMediaFilter) => void;
 }
